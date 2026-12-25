@@ -126,73 +126,169 @@ export default function PackageDetailClient({ pkg }: PackageDetailClientProps) {
         </div>
       </section>
 
-      {/* Detailed Room-by-Room Item Cards */}
-      <section className="mx-auto max-w-7xl space-y-16 px-4 py-14 sm:px-6">
-        {visibleRooms.map((roomSection) => (
-          <div key={roomSection.room}>
-            <div className="border-b border-obsidian/10 pb-4">
-              <span className="text-xs font-bold tracking-[0.22em] text-plum uppercase">
-                Room Breakdown
-              </span>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-obsidian">
-                {roomSection.room}
-              </h2>
-              <p className="mt-1 text-sm text-obsidian/65">{roomSection.tagline}</p>
-            </div>
+      {/* Detailed Room-by-Room Showcase */}
+      <section className="mx-auto max-w-7xl space-y-12 px-4 py-14 sm:px-6">
+        {visibleRooms.map((roomSection, rIdx) => {
+          const isEditorial = Boolean(roomSection.image && roomSection.specItems?.length);
+          const imageOnRight = rIdx % 2 === 0;
 
-            <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2">
-              {roomSection.items.map((item, idx) => (
-                <motion.article
-                  key={item.name}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  className="overflow-hidden rounded-3xl border border-obsidian/10 bg-white shadow-md transition hover:shadow-xl"
-                >
-                  <div className="relative h-56 overflow-hidden sm:h-64">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                    />
-                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-obsidian/85 px-3 py-1 text-[11px] font-semibold text-gold-light backdrop-blur-sm">
-                      <Ruler className="h-3 w-3 text-gold" /> {item.dimensions}
+          if (isEditorial) {
+            const letters = "abcdefghijklmnopqrstuvwxyz";
+            return (
+              <motion.article
+                key={roomSection.room}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45 }}
+                className="overflow-hidden rounded-3xl border border-obsidian/10 bg-white shadow-lg"
+              >
+                <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
+                  {/* Text & Specs Column */}
+                  <div
+                    className={`flex flex-col justify-center p-7 sm:p-10 lg:col-span-5 ${
+                      imageOnRight ? "order-2 lg:order-1" : "order-2 lg:order-2"
+                    }`}
+                  >
+                    <span className="text-[11px] font-bold tracking-[0.22em] text-plum uppercase">
+                      0{rIdx + 1} • Included Room
                     </span>
+                    <h2 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-obsidian sm:text-4xl">
+                      {roomSection.room}
+                    </h2>
+                    <p className="mt-2 text-sm text-obsidian/65">{roomSection.tagline}</p>
+
+                    <ul className="mt-6 space-y-3.5 border-t border-obsidian/10 pt-5">
+                      {roomSection.specItems!.map((spec, sIdx) => (
+                        <li key={spec.label} className="flex items-start gap-3">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-plum/10 text-xs font-bold text-plum">
+                            {letters[sIdx]})
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold leading-snug text-obsidian sm:text-[15px]">
+                              {spec.label}
+                            </p>
+                            {(spec.size || spec.note) && (
+                              <div className="mt-1 flex flex-wrap items-center gap-2">
+                                {spec.size && (
+                                  <span className="inline-flex items-center gap-1 rounded-md bg-stone-warm px-2.5 py-0.5 text-xs font-medium text-obsidian/80">
+                                    <Ruler className="h-3 w-3 text-plum" /> {spec.size}
+                                  </span>
+                                )}
+                                {spec.note && (
+                                  <span className="rounded-md bg-gold/15 px-2.5 py-0.5 text-xs font-semibold text-obsidian/85">
+                                    {spec.note}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {roomSection.accessories && roomSection.accessories.length > 0 && (
+                      <div className="mt-6 rounded-2xl border border-gold/25 bg-stone-warm/60 p-4">
+                        <p className="text-xs font-bold tracking-[0.18em] text-obsidian uppercase">
+                          {roomSection.accessoriesTitle || "Accessories"}
+                        </p>
+                        <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                          {roomSection.accessories.map((acc) => (
+                            <span
+                              key={acc}
+                              className="flex items-center gap-1.5 text-xs font-medium text-obsidian/85"
+                            >
+                              <Check className="h-3.5 w-3.5 shrink-0 text-gold" /> {acc}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="p-6">
-                    <h3 className="font-serif text-2xl font-semibold text-obsidian">
-                      {item.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-obsidian/70">
-                      {item.description}
-                    </p>
+                  {/* Full-Bleed Crisp 16:9 Image Column */}
+                  <div
+                    className={`relative min-h-[260px] bg-obsidian/5 sm:min-h-[360px] lg:col-span-7 lg:min-h-[420px] ${
+                      imageOnRight ? "order-1 lg:order-2" : "order-1 lg:order-1"
+                    }`}
+                  >
+                    <img
+                      src={roomSection.image}
+                      alt={roomSection.room}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+              </motion.article>
+            );
+          }
 
-                    <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-obsidian/10 pt-4 text-xs sm:grid-cols-2">
-                      <div className="rounded-xl bg-stone-warm/70 px-3.5 py-2.5">
-                        <span className="block font-semibold tracking-wider text-obsidian/55 uppercase">
-                          Core Material
-                        </span>
-                        <span className="mt-0.5 block font-semibold text-obsidian">
-                          {item.material}
-                        </span>
-                      </div>
-                      <div className="rounded-xl bg-stone-warm/70 px-3.5 py-2.5">
-                        <span className="block font-semibold tracking-wider text-obsidian/55 uppercase">
-                          Finish & Hardware
-                        </span>
-                        <span className="mt-0.5 block font-semibold text-obsidian">
-                          {item.finish}
-                        </span>
+          return (
+            <div key={roomSection.room}>
+              <div className="border-b border-obsidian/10 pb-4">
+                <span className="text-xs font-bold tracking-[0.22em] text-plum uppercase">
+                  Room Breakdown
+                </span>
+                <h2 className="mt-1 font-serif text-3xl font-semibold text-obsidian">
+                  {roomSection.room}
+                </h2>
+                <p className="mt-1 text-sm text-obsidian/65">{roomSection.tagline}</p>
+              </div>
+
+              <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2">
+                {roomSection.items.map((item, idx) => (
+                  <motion.article
+                    key={item.name}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.4, delay: idx * 0.06 }}
+                    className="overflow-hidden rounded-3xl border border-obsidian/10 bg-white shadow-md transition hover:shadow-xl"
+                  >
+                    <div className="relative h-56 overflow-hidden sm:h-64">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                      />
+                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-obsidian/85 px-3 py-1 text-[11px] font-semibold text-gold-light backdrop-blur-sm">
+                        <Ruler className="h-3 w-3 text-gold" /> {item.dimensions}
+                      </span>
+                    </div>
+
+                    <div className="p-6">
+                      <h3 className="font-serif text-2xl font-semibold text-obsidian">
+                        {item.name}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-obsidian/70">
+                        {item.description}
+                      </p>
+
+                      <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-obsidian/10 pt-4 text-xs sm:grid-cols-2">
+                        <div className="rounded-xl bg-stone-warm/70 px-3.5 py-2.5">
+                          <span className="block font-semibold tracking-wider text-obsidian/55 uppercase">
+                            Core Material
+                          </span>
+                          <span className="mt-0.5 block font-semibold text-obsidian">
+                            {item.material}
+                          </span>
+                        </div>
+                        <div className="rounded-xl bg-stone-warm/70 px-3.5 py-2.5">
+                          <span className="block font-semibold tracking-wider text-obsidian/55 uppercase">
+                            Finish & Hardware
+                          </span>
+                          <span className="mt-0.5 block font-semibold text-obsidian">
+                            {item.finish}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </motion.article>
-              ))}
+                  </motion.article>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </section>
 
       {/* Materials & Exclusions Grid */}
