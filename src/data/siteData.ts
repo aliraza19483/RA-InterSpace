@@ -168,14 +168,65 @@ export const USP_STATS = [
   { value: "Lifelong", label: "Service Support" },
 ];
 
-export const PACKAGES = [
+export interface PackageItemSpec {
+  name: string;
+  dimensions: string;
+  material: string;
+  finish: string;
+  description: string;
+  image: string;
+}
+
+export interface PackageRoomDetail {
+  room: string;
+  tagline: string;
+  items: PackageItemSpec[];
+}
+
+export interface PackageMaterialSpec {
+  label: string;
+  value: string;
+}
+
+export interface InteriorPackage {
+  id: string;
+  slug: string;
+  name: string;
+  modalValue: string;
+  tag: string;
+  originalPrice: string;
+  offerPrice: string;
+  savings: string;
+  summary: string;
+  heroImage: string;
+  areaRange: string;
+  deliveryDays: string;
+  warranty: string;
+  gstNote: string;
+  features: string[];
+  roomBreakdown: { room: string; items: string }[];
+  detailedRooms: PackageRoomDetail[];
+  materials: PackageMaterialSpec[];
+  exclusions: string[];
+  featured: boolean;
+}
+
+export const PACKAGES: InteriorPackage[] = [
   {
     id: "essential",
+    slug: "essential",
     name: "RA Essential",
+    modalValue: "RA Essential (2BHK)",
     tag: "2BHK Smart Package",
     originalPrice: "₹ 8.85 Lac",
     offerPrice: "₹ 6.37 Lac*",
+    savings: "Save ₹ 2.48 Lac",
     summary: "Essential modular woodwork & finishes tailored for modern 2BHK homes.",
+    heroImage: "/images/ra-apartment-living.jpg",
+    areaRange: "Ideal for 950 – 1,350 sq. ft. 2BHK Homes",
+    deliveryDays: "40 Working Days",
+    warranty: "10 Years Warranty",
+    gstNote: "*Indicative price excluding GST. Final quote based on exact site measurements.",
     features: [
       "Modular Kitchen (Base & Wall Units)",
       "2 Bedroom Wardrobes with Lofts",
@@ -190,15 +241,134 @@ export const PACKAGES = [
       { room: "Guest Bedroom", items: "2-door wardrobe with loft & study ledge" },
       { room: "Modular Kitchen", items: "L-Shape / Straight BWP marine ply base & wall units + Faber Hood & Hob" },
     ],
+    detailedRooms: [
+      {
+        room: "Foyer & Living",
+        tagline: "Clean entryway storage and sleek entertainment wall for compact 2BHK layouts.",
+        items: [
+          {
+            name: "Foyer Shoe Rack Console",
+            dimensions: "W 90 × D 35 × H 75 cm",
+            material: "18mm BWR Plywood",
+            finish: "Matte Woodgrain Laminate",
+            description: "Ventilated louvered shoe cabinet with top utility ledge and concealed soft-close drawers.",
+            image: "/images/essential-shoe-rack.jpg",
+          },
+          {
+            name: "Floating TV Console & Wall Shelf",
+            dimensions: "W 180 × D 40 × H 42 cm",
+            material: "18mm HDHMR / Plywood",
+            finish: "Dual-Tone Matte & Marble Laminate",
+            description: "Cable-managed floating media unit with two push-to-open drawers and open display ledge.",
+            image: "/images/hero-living.jpg",
+          },
+        ],
+      },
+      {
+        room: "Dining",
+        tagline: "Smart storage and display unit designed for everyday family dining.",
+        items: [
+          {
+            name: "Glass-Front Crockery Unit",
+            dimensions: "W 120 × D 40 × H 210 cm",
+            material: "18mm Plywood + 5mm Toughened Glass",
+            finish: "Slim Aluminium Profile + Warm Laminate",
+            description: "Upper tinted glass display cabinets paired with soft-close base drawers and serving counter.",
+            image: "/images/luxury-dining.jpg",
+          },
+        ],
+      },
+      {
+        room: "Master Bedroom",
+        tagline: "Balanced comfort with full-height storage and hydraulic bed space.",
+        items: [
+          {
+            name: "2-Door Sliding / Hinged Wardrobe + Loft",
+            dimensions: "W 180 × D 60 × H 240 cm (incl. loft)",
+            material: "18mm BWR Plywood",
+            finish: "Suede Matte Laminate",
+            description: "Internal hanging rails, 2 lockable drawers, adjustable shelves, and overhead loft storage.",
+            image: "/images/exact-acrylic-pu.jpg",
+          },
+          {
+            name: "Queen Hydraulic Storage Bed",
+            dimensions: "L 206 × W 158 cm (Mattress: 198 × 152 cm)",
+            material: "18mm Plywood + Hydraulic Lift",
+            finish: "Laminate Frame + Cushioned Headboard",
+            description: "Effortless lift-up under-bed storage with two compact bedside ledges.",
+            image: "/images/master-bedroom.jpg",
+          },
+        ],
+      },
+      {
+        room: "Guest Bedroom",
+        tagline: "Practical guest suite combining wardrobe storage and compact workspace.",
+        items: [
+          {
+            name: "2-Door Wardrobe with Loft & Study Ledge",
+            dimensions: "Wardrobe: W 150 × D 60 × H 240 cm",
+            material: "18mm BWR Plywood",
+            finish: "Matte Pastel / Woodgrain Laminate",
+            description: "Space-saving hinged wardrobe paired with a floating study ledge and overhead bookshelf.",
+            image: "/images/ra-study-wardrobe.jpg",
+          },
+        ],
+      },
+      {
+        room: "Modular Kitchen",
+        tagline: "Moisture-resistant kitchen engineered for daily Indian cooking.",
+        items: [
+          {
+            name: "L-Shape / Straight Modular Cabinets",
+            dimensions: "Base D 60 × H 85 cm • Wall D 32 × H 60 cm",
+            material: "18mm BWP Marine Ply (Wet Zones)",
+            finish: "High-Pressure Gloss / Matte Laminate",
+            description: "Ergonomic base and wall units with PUR edge-banding, SS cutlery tray, and 6 Hettich wire baskets.",
+            image: "/images/modular-kitchen.jpg",
+          },
+          {
+            name: "Faber Chimney Hood & 3-Burner Hob",
+            dimensions: "Hood: 60 cm • Hob: 78 × 52.5 cm",
+            material: "Toughened Glass & SS Body",
+            finish: "Black Glass Finish",
+            description: "Standard Faber wall-mounted suction hood and 3-burner built-in hob included in package.",
+            image: "/images/essential-hood-hob.jpg",
+          },
+        ],
+      },
+    ],
+    materials: [
+      { label: "Wet Area Carcass", value: "18mm BWP Marine Plywood (IS:710)" },
+      { label: "Dry Area Carcass", value: "18mm BWR Plywood / HDHMR" },
+      { label: "Shutters & Finish", value: "1mm Branded Matte / Gloss Laminate" },
+      { label: "Edge Banding", value: "Automated PUR Hot-Melt Sealing" },
+      { label: "Hardware", value: "Hettich Soft-Close Hinges & Channels" },
+      { label: "Appliances", value: "Faber 60cm Hood & 3-Burner Hob" },
+    ],
+    exclusions: [
+      "Civil modifications, wall demolition & granite/quartz countertop",
+      "Concealed electrical wiring, switchboards & decorative light fixtures",
+      "Wall painting, texture finishes & false ceiling work",
+      "Loose furniture (sofa, dining table/chairs, curtains, mattress)",
+      "GST as applicable & society/building utility fees",
+    ],
     featured: false,
   },
   {
     id: "eleganza",
+    slug: "signature",
     name: "RA Signature",
+    modalValue: "RA Signature (3BHK)",
     tag: "Most Popular • 3BHK",
     originalPrice: "₹ 15.84 Lac",
     offerPrice: "₹ 11.41 Lac*",
+    savings: "Save ₹ 4.43 Lac",
     summary: "Detailed architectural woodwork & premium hardware for spacious 3BHK residences.",
+    heroImage: "/images/hero-living.jpg",
+    areaRange: "Ideal for 1,450 – 2,200 sq. ft. 3BHK Homes",
+    deliveryDays: "40 Working Days",
+    warranty: "10 Years Warranty",
+    gstNote: "*Indicative price excluding GST. Final quote based on exact site measurements.",
     features: [
       "Designer Modular Kitchen + Tall Unit",
       "3 Custom Floor-to-Ceiling Wardrobes",
@@ -213,15 +383,142 @@ export const PACKAGES = [
       { room: "Kids & Guest Bedrooms", items: "2 custom wardrobes with lofts, study desk & bookshelf" },
       { room: "Modular Kitchen", items: "L/Parallel kitchen with tall pantry unit, Hettich soft-close channels & Faber Hood/Hob" },
     ],
+    detailedRooms: [
+      {
+        room: "Foyer & Living",
+        tagline: "Statement entryway partition and backlit living entertainment wall.",
+        items: [
+          {
+            name: "Designer CNC / Fluted Partition",
+            dimensions: "W 120 × H 240 cm (custom to ceiling)",
+            material: "18mm MDF / Plywood CNC Cut",
+            finish: "PU / Deco Paint Finish",
+            description: "Creates graceful privacy between foyer and living room without blocking natural light.",
+            image: "/images/exact-cnc-shutter.jpg",
+          },
+          {
+            name: "Backlit TV Wall Unit & Console",
+            dimensions: "W 240 × D 40 × H 210 cm",
+            material: "18mm HDHMR + Fluted Louvers",
+            finish: "Walnut Fluted + Marble Laminate",
+            description: "Full-height media paneling with warm recessed LED strips and soft-close storage drawers.",
+            image: "/images/hero-living.jpg",
+          },
+        ],
+      },
+      {
+        room: "Dining",
+        tagline: "Warm hosting zone with a complete dining set and lit crockery showcase.",
+        items: [
+          {
+            name: "6-Seater Dining Table Ensemble",
+            dimensions: "L 180 × W 95 × H 76 cm",
+            material: "Solid Wood Base + Stone-Look Top",
+            finish: "Engineered Marble / Walnut Finish",
+            description: "Spacious family dining table designed to pair seamlessly with your interior palette.",
+            image: "/images/luxury-dining.jpg",
+          },
+          {
+            name: "Illuminated Crockery & Bar Display",
+            dimensions: "W 150 × D 42 × H 215 cm",
+            material: "18mm Plywood + Tinted Glass",
+            finish: "Slim Aluminium Frame + Profile LED",
+            description: "Glass-front upper display with internal warm LED lighting and deep lower storage drawers.",
+            image: "/images/exact-crockery-unit.jpg",
+          },
+        ],
+      },
+      {
+        room: "Master Bedroom",
+        tagline: "Serene architectural master suite with generous wardrobe and vanity storage.",
+        items: [
+          {
+            name: "3-Door Floor-to-Ceiling Wardrobe",
+            dimensions: "W 210 × D 60 × H 270 cm",
+            material: "18mm HDHMR / BWR Plywood",
+            finish: "Acrylic / Matte PU Laminate",
+            description: "Full-height sliding/hinged wardrobe with integrated dresser niche and Hettich soft-close drawers.",
+            image: "/images/ra-glass-wardrobe.jpg",
+          },
+          {
+            name: "King Hydraulic Bed & Side Tables",
+            dimensions: "Bed: L 206 × W 188 cm • Tables: 50 × 40 cm",
+            material: "18mm Plywood + Hydraulic Frame",
+            finish: "Upholstered Headboard + Woodgrain",
+            description: "King-size hydraulic storage bed flanked by two soft-close bedside drawer tables.",
+            image: "/images/master-bedroom.jpg",
+          },
+        ],
+      },
+      {
+        room: "Kids & Guest Bedrooms",
+        tagline: "Two fully tailored secondary bedrooms built for study, play, and rest.",
+        items: [
+          {
+            name: "Kids Wardrobe + Study Desk Suite",
+            dimensions: "Wardrobe: W 150 × D 60 × H 240 cm",
+            material: "18mm BWR Plywood",
+            finish: "Scratch-Resistant Matte Laminate",
+            description: "Custom floor-to-ceiling wardrobe paired with an ergonomic study desk and floating bookshelf.",
+            image: "/images/ra-kids-room.webp",
+          },
+          {
+            name: "Guest Wardrobe & Study Ledge",
+            dimensions: "W 180 × D 60 × H 240 cm",
+            material: "18mm BWR Plywood",
+            finish: "Warm Neutral Matte Laminate",
+            description: "Clean modern wardrobe with overhead lofts and smooth soft-close tandem drawers.",
+            image: "/images/ra-study-wardrobe.jpg",
+          },
+        ],
+      },
+      {
+        room: "Modular Kitchen",
+        tagline: "High-efficiency kitchen upgraded with tall pantry tower and tandem drawers.",
+        items: [
+          {
+            name: "L / Parallel Kitchen + Tall Pantry Unit",
+            dimensions: "Tall Unit: W 60 × D 60 × H 215 cm",
+            material: "18mm BWP Marine Ply (Wet Zones)",
+            finish: "Acrylic / Anti-Fingerprint Matte",
+            description: "Complete modular kitchen with Hettich tandem boxes, tall pull-out pantry, and Faber Hood & Hob.",
+            image: "/images/exact-acrylic-pu.jpg",
+          },
+        ],
+      },
+    ],
+    materials: [
+      { label: "Wet Area Carcass", value: "18mm BWP Marine Plywood (IS:710)" },
+      { label: "Dry Area Carcass", value: "18mm HDHMR / BWR Plywood" },
+      { label: "Shutters & Finish", value: "High-Gloss Acrylic / Suede Laminate" },
+      { label: "Edge Banding", value: "Zero-Joint German PUR Edge Banding" },
+      { label: "Hardware", value: "Hettich Soft-Close Tandem & Hinges (15-Yr)" },
+      { label: "Appliances", value: "Faber Chimney Hood & Built-In Hob" },
+    ],
+    exclusions: [
+      "Civil cutting, plumbing shifts & natural granite/quartz countertop",
+      "Main electrical wiring, DB changes & decorative chandeliers",
+      "Complete home painting & false ceiling (available as add-on)",
+      "Soft furnishings (sofas, rugs, curtains, mattresses)",
+      "GST as applicable & society/building utility fees",
+    ],
     featured: true,
   },
   {
     id: "luxury",
+    slug: "royale",
     name: "RA Royale",
+    modalValue: "RA Royale (3BHK / Villa)",
     tag: "3BHK / Villa Luxury",
     originalPrice: "₹ 24.03 Lac",
     offerPrice: "₹ 16.82 Lac*",
+    savings: "Save ₹ 7.21 Lac",
     summary: "Complete woodwork, wall panelling, lighting accents & turnkey beautification.",
+    heroImage: "/images/ra-luxury-villa.jpg",
+    areaRange: "Ideal for 2,200 – 4,500+ sq. ft. 3BHK / Villas",
+    deliveryDays: "45–50 Working Days",
+    warranty: "10 Years Warranty",
+    gstNote: "*Indicative price excluding GST. Custom villa scopes quoted after site survey.",
     features: [
       "Island / U-Shape Luxury Kitchen",
       "Walk-in Wardrobe & Dressing Suite",
@@ -235,6 +532,109 @@ export const PACKAGES = [
       { room: "Master Suite", items: "Walk-in tinted-glass wardrobe, upholstered headboard wall, vanity dresser" },
       { room: "2 Secondary Suites", items: "Floor-to-ceiling wardrobes, custom beds, study & media consoles" },
       { room: "Modular Kitchen", items: "Island / U-Shape acrylic or PU-finish kitchen + built-in oven/microwave tower" },
+    ],
+    detailedRooms: [
+      {
+        room: "Foyer & Living",
+        tagline: "Architectural wall panelling, cove lighting, and luxury entertainment suite.",
+        items: [
+          {
+            name: "Fluted Walnut Paneling & Marble TV Wall",
+            dimensions: "Custom full-wall (up to 360 × 300 cm)",
+            material: "18mm HDHMR + Fluted Slats + Marble Sheet",
+            finish: "Matte PU Walnut + Brass Inlays",
+            description: "Signature living room backdrop with concealed wiring, floating stone ledge, and warm backlighting.",
+            image: "/images/svc-marble-walnut.jpg",
+          },
+          {
+            name: "Designer False Ceiling & Cove LED",
+            dimensions: "Living & Dining Area Ceiling",
+            material: "Gypsum Board + GI Framing",
+            finish: "Smooth Putty + Matte Emulsion + Warm LED",
+            description: "Multi-layer architectural ceiling with recessed profile LEDs and spotlight cutouts.",
+            image: "/images/ra-false-ceiling.jpg",
+          },
+        ],
+      },
+      {
+        room: "Dining & Bar",
+        tagline: "Elevated dining and entertaining console with warm glass illumination.",
+        items: [
+          {
+            name: "Quartz-Top 6-Seater Dining & Backlit Bar",
+            dimensions: "Dining: 210 × 105 cm • Bar: W 180 × H 225 cm",
+            material: "Quartz Top + 18mm Plywood + Tinted Glass",
+            finish: "Slim Black Profile + Sensor LED",
+            description: "Statement dining ensemble paired with a glass-front crockery and wine bar console.",
+            image: "/images/luxury-dining.jpg",
+          },
+        ],
+      },
+      {
+        room: "Master Suite",
+        tagline: "Boutique hotel-inspired master suite with walk-in glass wardrobe.",
+        items: [
+          {
+            name: "Walk-In Tinted Glass Wardrobe",
+            dimensions: "Custom L/Parallel (up to 360 × 270 cm)",
+            material: "18mm HDHMR + 5mm Smoked Glass",
+            finish: "Champagne / Black Aluminium Profile + LED",
+            description: "Sensor-lit walk-in closet with velvet jewellery organizers, pull-out trouser racks, and glass shutters.",
+            image: "/images/ra-glass-wardrobe.jpg",
+          },
+          {
+            name: "Upholstered Headboard Wall & Vanity",
+            dimensions: "Bed: King • Headboard: Full Wall",
+            material: "18mm Plywood + Velvet/Suede Panels",
+            finish: "Custom Fabric + Brass Accents",
+            description: "Plush accent headboard wall paired with floating vanity dresser and backlit mirror.",
+            image: "/images/ra-luxury-villa.jpg",
+          },
+        ],
+      },
+      {
+        room: "2 Secondary Suites",
+        tagline: "Cohesive luxury detailing across guest and kids/family bedrooms.",
+        items: [
+          {
+            name: "Floor-to-Ceiling Wardrobes & Media Consoles",
+            dimensions: "Wardrobes: W 180–210 × H 270 cm",
+            material: "18mm HDHMR / BWR Plywood",
+            finish: "PU / Acrylic Matte Shutters",
+            description: "Complete wardrobe, custom bed, study console, and ambient lighting accents for both suites.",
+            image: "/images/ra-white-wardrobe-drawers.jpg",
+          },
+        ],
+      },
+      {
+        room: "Modular Kitchen",
+        tagline: "Showstopper Island or U-Shape kitchen crafted in Acrylic or PU.",
+        items: [
+          {
+            name: "Island / U-Shape Luxury Kitchen + Tall Tower",
+            dimensions: "Island: 240 × 90 cm • Custom U-Shape",
+            material: "18mm BWP Marine Ply + HDHMR Shutters",
+            finish: "Multi-Coat PU / Premium Acrylic",
+            description: "Built-in oven/microwave tower, corner carousel, Hettich Legrabox/tandem systems, and Faber Hood & Hob.",
+            image: "/images/modular-kitchen.jpg",
+          },
+        ],
+      },
+    ],
+    materials: [
+      { label: "Wet Area Carcass", value: "18mm BWP Marine Plywood (IS:710)" },
+      { label: "Dry Area Carcass", value: "18mm High-Density HDHMR" },
+      { label: "Shutters & Finish", value: "Multi-Coat Matte/Gloss PU & Acrylic" },
+      { label: "Glass & Profiles", value: "5mm Toughened Tinted Glass + Slim Alu" },
+      { label: "Hardware", value: "Hettich / Hafele Soft-Close (15-Yr Warranty)" },
+      { label: "Design Lead", value: "Dedicated Senior Design Architect" },
+    ],
+    exclusions: [
+      "Structural RCC changes, waterproofing & heavy civil remodeling",
+      "Main DB upgrades & external electrical cabling",
+      "Built-in oven/microwave/dishwasher appliances (provision included)",
+      "Imported loose sofas, mattresses & exterior landscaping",
+      "GST as applicable & society/building utility fees",
     ],
     featured: false,
   },

@@ -32,11 +32,6 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
     return () => clearInterval(interval);
   }, [onComplete]);
 
-  const handleSkip = () => {
-    setIsExiting(true);
-    setTimeout(onComplete, 550);
-  };
-
   const brandLetters = "RA INTERSPACE".split("");
 
   return (
@@ -70,14 +65,6 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
           animate={{ scale: [1.1, 0.9, 1.05] }}
           transition={{ duration: 2.2, repeat: Infinity, repeatType: "reverse" }}
         />
-
-        {/* Skip Intro Button */}
-        <button
-          onClick={handleSkip}
-          className="absolute top-6 right-6 z-20 rounded-full border border-gold/30 bg-obsidian-soft/70 px-4 py-1.5 text-xs tracking-[0.2em] text-gold-light uppercase backdrop-blur-md transition hover:border-gold hover:bg-gold/10 cursor-pointer"
-        >
-          Skip Intro →
-        </button>
 
         {/* Center Monogram + Typography */}
         <motion.div

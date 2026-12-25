@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, Sparkles, MessageCircle } from "lucide-react";
 import { TELANGANA_AREAS } from "@/data/siteData";
@@ -28,6 +28,12 @@ export default function EstimateModal({
     city: "Hyderabad (Central / Jubilee Hills)",
     propertyType: defaultPackage,
   });
+
+  useEffect(() => {
+    if (isOpen && defaultPackage) {
+      setFormData((prev) => ({ ...prev, propertyType: defaultPackage }));
+    }
+  }, [isOpen, defaultPackage]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -255,16 +255,28 @@ export default function LandingPage() {
                 </ul>
               </div>
 
-              <button
-                onClick={() => openEstimateWithPackage(pkg.name)}
-                className={`mt-8 w-full rounded-full py-3 text-sm font-semibold tracking-wide transition cursor-pointer ${
-                  pkg.featured
-                    ? "bg-gold text-obsidian hover:bg-gold-light"
-                    : "bg-plum text-white hover:bg-plum-light"
-                }`}
-              >
-                Get {pkg.name} Quote →
-              </button>
+              <div className="mt-8 flex flex-col gap-2.5">
+                <Link
+                  href={`/offers/${pkg.slug}`}
+                  className={`block w-full rounded-full py-3 text-center text-sm font-semibold tracking-wide transition ${
+                    pkg.featured
+                      ? "bg-gold text-obsidian hover:bg-gold-light"
+                      : "bg-plum text-white hover:bg-plum-light"
+                  }`}
+                >
+                  View Full Details →
+                </Link>
+                <button
+                  onClick={() => openEstimateWithPackage(pkg.modalValue)}
+                  className={`w-full rounded-full border py-2.5 text-xs font-semibold tracking-wider uppercase transition cursor-pointer ${
+                    pkg.featured
+                      ? "border-gold/40 text-gold-light hover:bg-gold/10"
+                      : "border-obsidian/15 text-obsidian/80 hover:border-plum hover:text-plum"
+                  }`}
+                >
+                  Get Free Quote
+                </button>
+              </div>
             </motion.div>
           ))}
         </div>

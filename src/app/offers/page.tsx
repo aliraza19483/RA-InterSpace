@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Check, ChevronDown, ShieldCheck, Sparkles } from "lucide-react";
 import SiteShell from "@/components/SiteShell";
@@ -76,19 +77,31 @@ export default function OffersPage() {
                 </div>
               </div>
 
-              <button
-                onClick={() => {
-                  setSelectedPkg(pkg.name);
-                  setEstimateOpen(true);
-                }}
-                className={`mt-8 w-full rounded-full py-3 text-sm font-semibold transition cursor-pointer ${
-                  pkg.featured
-                    ? "bg-gold text-obsidian hover:bg-gold-light"
-                    : "bg-plum text-white hover:bg-plum-light"
-                }`}
-              >
-                Book {pkg.name} Consultation →
-              </button>
+              <div className="mt-8 flex flex-col gap-2.5">
+                <Link
+                  href={`/offers/${pkg.slug}`}
+                  className={`block w-full rounded-full py-3 text-center text-sm font-semibold transition ${
+                    pkg.featured
+                      ? "bg-gold text-obsidian hover:bg-gold-light"
+                      : "bg-plum text-white hover:bg-plum-light"
+                  }`}
+                >
+                  View Full Room Specs →
+                </Link>
+                <button
+                  onClick={() => {
+                    setSelectedPkg(pkg.modalValue);
+                    setEstimateOpen(true);
+                  }}
+                  className={`w-full rounded-full border py-2.5 text-xs font-semibold tracking-wider uppercase transition cursor-pointer ${
+                    pkg.featured
+                      ? "border-gold/40 text-gold-light hover:bg-gold/10"
+                      : "border-obsidian/15 text-obsidian/80 hover:border-plum hover:text-plum"
+                  }`}
+                >
+                  Book {pkg.name} Consultation
+                </button>
+              </div>
             </motion.div>
           ))}
         </div>
