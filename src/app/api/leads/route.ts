@@ -10,13 +10,52 @@ export interface LeadPayload {
   propertyType?: string;
   message?: string;
   source?: "estimate-modal" | "contact-page";
+  website?: string; // Honeypot anti-spam field
 }
 
 const BUSINESS_WHATSAPP = "918374897487";
 
+// Basic in-memory rate limit: max 5 submissions per IP per 10 minutes
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+const ipHits = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (ipHits.get(ip) || []).filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT_MAX) {
+    ipHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  ipHits.set(ip, recent);
+  return false;
+}
+
 export async function POST(request: Request) {
   try {
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
+
+    if (isRateLimited(ip)) {
+      return NextResponse.json(
+        { ok: false, error: "Too many requests. Please wait a few minutes and try again." },
+        { status: 429 }
+      );
+    }
+
     const body = (await request.json()) as Partial<LeadPayload>;
+
+    // Silently reject bots that fill the hidden honeypot field
+    if (body.website && body.website.trim().length > 0) {
+      return NextResponse.json({
+        ok: true,
+        leadId: `RA-${Date.now()}`,
+        whatsappUrl: `https://wa.me/${BUSINESS_WHATSAPP}`,
+      });
+    }
 
     const name = body.name?.trim() || "";
     const phone = body.phone?.trim() || "";

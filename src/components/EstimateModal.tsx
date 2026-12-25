@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, Sparkles, MessageCircle } from "lucide-react";
 import { TELANGANA_AREAS } from "@/data/siteData";
@@ -16,6 +17,7 @@ export default function EstimateModal({
   onClose,
   defaultPackage = "RA Signature (3BHK)",
 }: EstimateModalProps) {
+  const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -27,6 +29,7 @@ export default function EstimateModal({
     email: "",
     city: "Hyderabad (Central / Jubilee Hills)",
     propertyType: defaultPackage,
+    website: "", // Honeypot anti-spam field
   });
 
   useEffect(() => {
@@ -57,6 +60,11 @@ export default function EstimateModal({
         setLeadId(data.leadId || "");
         setWhatsappUrl(data.whatsappUrl || "");
         setSubmitted(true);
+        onClose();
+        const params = new URLSearchParams();
+        if (data.leadId) params.set("ref", data.leadId);
+        if (formData.propertyType) params.set("pkg", formData.propertyType);
+        router.push(`/thank-you?${params.toString()}`);
       }
     } catch {
       setError("Network error. Please try again.");
@@ -152,6 +160,19 @@ export default function EstimateModal({
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Hidden honeypot field for spam bots */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="estimate-website">Website</label>
+                    <input
+                      id="estimate-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    />
+                  </div>
                   <div>
                     <label
                       htmlFor="estimate-name"

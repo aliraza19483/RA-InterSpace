@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Factory,
@@ -25,6 +26,7 @@ import {
   ROOM_CATEGORIES,
   PROCESS_STEPS,
   TESTIMONIALS,
+  OFFER_FAQS,
   REGIONS,
 } from "@/data/siteData";
 
@@ -41,6 +43,7 @@ export default function LandingPage() {
   const [heroIndex, setHeroIndex] = useState(0);
   const [activeRoom, setActiveRoom] = useState(ROOM_CATEGORIES[0]);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState("RA Signature (3BHK)");
 
@@ -506,6 +509,49 @@ export default function LandingPage() {
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
+        </div>
+      </section>
+
+      {/* 7B. FREQUENTLY ASKED QUESTIONS */}
+      <section id="faq" className="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
+        <div className="text-center">
+          <span className="text-xs font-bold tracking-[0.25em] text-plum uppercase">
+            Got Questions?
+          </span>
+          <h2 className="mt-2 font-serif text-3xl font-semibold text-obsidian sm:text-4xl">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div className="mt-8 space-y-3">
+          {OFFER_FAQS.map((faq, i) => (
+            <div
+              key={faq.q}
+              className="rounded-2xl border border-obsidian/10 bg-white px-6 py-4 shadow-sm"
+            >
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="flex w-full items-center justify-between gap-4 text-left text-sm font-semibold text-obsidian cursor-pointer"
+              >
+                <span>{faq.q}</span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 transition-transform ${openFaq === i ? "rotate-180" : ""}`}
+                />
+              </button>
+              {openFaq === i && (
+                <p className="mt-3 text-sm leading-relaxed text-obsidian/70">{faq.a}</p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 text-center">
+          <Link
+            href="/offers"
+            className="text-xs font-bold tracking-wider text-plum uppercase hover:underline"
+          >
+            View All Packages &amp; Terms →
+          </Link>
         </div>
       </section>
 
