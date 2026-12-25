@@ -15,11 +15,34 @@ export async function generateMetadata({ params }: OfferDetailPageProps): Promis
   const { slug } = await params;
   const pkg = PACKAGES.find((p) => p.slug === slug);
   if (!pkg) {
-    return { title: "Package Not Found | RA Interspace" };
+    return { title: "Package Not Found" };
   }
+  const description = `${pkg.summary} Starting at ${pkg.offerPrice} (save ${pkg.savings.replace("Save ", "")}). Explore exact room-by-room sizes, materials & hardware specs.`;
   return {
-    title: `${pkg.name} (${pkg.tag}) – ${pkg.offerPrice} | RA Interspace`,
-    description: `${pkg.summary} Explore room-by-room inclusions, dimensions, materials & hardware specs.`,
+    title: `${pkg.name} (${pkg.tag}) – ${pkg.offerPrice}`,
+    description,
+    alternates: {
+      canonical: `/offers/${pkg.slug}`,
+    },
+    openGraph: {
+      title: `${pkg.name} (${pkg.tag}) – ${pkg.offerPrice} | RA Interspace`,
+      description,
+      url: `/offers/${pkg.slug}`,
+      images: [
+        {
+          url: pkg.heroImage,
+          width: 1200,
+          height: 675,
+          alt: `${pkg.name} – ${pkg.tag}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${pkg.name} (${pkg.tag}) – ${pkg.offerPrice}`,
+      description,
+      images: [pkg.heroImage],
+    },
   };
 }
 
