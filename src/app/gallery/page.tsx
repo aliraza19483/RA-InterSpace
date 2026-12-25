@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import SiteShell from "@/components/SiteShell";
-import { GALLERY_ITEMS } from "@/data/siteData";
+import { GALLERY_ITEMS, PACKAGES } from "@/data/siteData";
 
 const FILTERS = ["All", "Kitchen", "Bedroom", "Living", "Dining"];
 
@@ -59,23 +60,52 @@ export default function GalleryPage() {
               transition={{ duration: 0.35 }}
               className="group overflow-hidden rounded-3xl border border-obsidian/10 bg-white shadow-md"
             >
-              <div className="h-64 overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-5">
-                <span className="text-[11px] font-bold tracking-wider text-plum uppercase">
-                  {item.category} • {item.city}
-                </span>
-                <h2 className="mt-1 font-serif text-xl font-semibold text-obsidian">
-                  {item.title}
-                </h2>
-              </div>
+              <Link href={`/products/${item.category.toLowerCase()}`} className="block">
+                <div className="h-64 overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-5">
+                  <span className="text-[11px] font-bold tracking-wider text-plum uppercase">
+                    {item.category} • {item.city}
+                  </span>
+                  <h2 className="mt-1 font-serif text-xl font-semibold text-obsidian group-hover:text-plum">
+                    {item.title}
+                  </h2>
+                </div>
+              </Link>
             </motion.div>
           ))}
+        </div>
+
+        {/* Cross-Link Strip to Packages */}
+        <div className="mt-16 rounded-3xl border border-gold/30 bg-stone-warm p-8 text-center">
+          <span className="text-xs font-bold tracking-[0.22em] text-plum uppercase">
+            Explore Turnkey Pricing
+          </span>
+          <h2 className="mt-2 font-serif text-3xl font-semibold text-obsidian">
+            Love These Designs? View Our Packages
+          </h2>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {PACKAGES.map((pkg) => (
+              <Link
+                key={pkg.id}
+                href={`/offers/${pkg.slug}`}
+                className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-obsidian shadow-sm transition hover:bg-plum hover:text-white"
+              >
+                {pkg.name} ({pkg.offerPrice})
+              </Link>
+            ))}
+            <Link
+              href="/services"
+              className="rounded-full border border-plum px-6 py-2.5 text-sm font-semibold text-plum transition hover:bg-plum hover:text-white"
+            >
+              Electrical, Painting &amp; Civil →
+            </Link>
+          </div>
         </div>
       </section>
     </SiteShell>

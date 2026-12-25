@@ -356,6 +356,12 @@ export default function LandingPage() {
                     >
                       Talk to Design Consultant →
                     </button>
+                    <Link
+                      href={`/products/${activeRoom.slug}`}
+                      className="rounded-full border border-obsidian/20 bg-white px-6 py-3 text-sm font-semibold text-obsidian transition hover:border-plum hover:text-plum"
+                    >
+                      Explore {activeRoom.title}
+                    </Link>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -532,7 +538,7 @@ export default function LandingPage() {
 
       {/* 8. FOOTER */}
       <footer id="footer" className="bg-obsidian pt-16 pb-8 text-alabaster/80">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-5">
           <div>
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-gold/60 text-sm font-bold text-gold">
@@ -568,6 +574,49 @@ export default function LandingPage() {
                 <a href="tel:+918374897487" className="font-semibold text-gold-light hover:underline">
                   +91 83748 97487
                 </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold tracking-[0.2em] text-gold uppercase">
+              Packages &amp; Rooms
+            </h4>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li>
+                <Link href="/offers/essential" className="hover:text-gold">
+                  RA Essential (2BHK – ₹ 6 Lac*)
+                </Link>
+              </li>
+              <li>
+                <Link href="/offers/signature" className="hover:text-gold">
+                  RA Signature (3BHK – ₹ 10 Lac*)
+                </Link>
+              </li>
+              <li>
+                <Link href="/offers/royale" className="hover:text-gold">
+                  RA Royale (Villa – ₹ 14 Lac*)
+                </Link>
+              </li>
+              <li>
+                <Link href="/products/kitchen" className="hover:text-gold">
+                  Modular Kitchens
+                </Link>
+              </li>
+              <li>
+                <Link href="/products/bedroom" className="hover:text-gold">
+                  Bedroom Suites
+                </Link>
+              </li>
+              <li>
+                <Link href="/products/living" className="hover:text-gold">
+                  Living Rooms
+                </Link>
+              </li>
+              <li>
+                <Link href="/products/dining" className="hover:text-gold">
+                  Dining &amp; Crockery
+                </Link>
               </li>
             </ul>
           </div>
