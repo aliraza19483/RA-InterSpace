@@ -24,10 +24,12 @@ import {
   ROOM_CATEGORIES,
   PROCESS_STEPS,
   GALLERY_ITEMS,
+  BLOG_POSTS,
   TESTIMONIALS,
   OFFER_FAQS,
   REGIONS,
 } from "@/data/siteData";
+import { HYDERABAD_AREAS } from "@/data/hyderabadAreas";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -488,6 +490,93 @@ export default function LandingPage() {
           >
             Explore Our Services →
           </Link>
+        </div>
+      </section>
+
+      {/* 7C. LATEST DESIGN & COST GUIDES */}
+      <section id="guides" className="bg-stone-warm py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-bold tracking-[0.25em] text-plum uppercase">
+                Knowledge Hub
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-obsidian sm:text-4xl">
+                Design &amp; Cost Guides
+              </h2>
+            </div>
+            <Link
+              href="/blog"
+              className="text-xs font-bold tracking-wider text-plum uppercase hover:underline"
+            >
+              View All Guides →
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {BLOG_POSTS.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group overflow-hidden rounded-3xl border border-obsidian/10 bg-white shadow-sm transition hover:border-gold hover:shadow-xl"
+              >
+                <div className="h-44 overflow-hidden">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-5">
+                  <span className="text-[11px] font-bold tracking-wider text-plum uppercase">
+                    {post.category} • {post.readTime}
+                  </span>
+                  <h3 className="mt-1.5 font-serif text-lg font-semibold text-obsidian group-hover:text-plum">
+                    {post.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-xs text-obsidian/65">{post.excerpt}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7D. ALL HYDERABAD AREAS WE SERVE (1-Click SEO Index Links) */}
+      <section id="areas" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span className="text-xs font-bold tracking-[0.25em] text-plum uppercase">
+              Serving All Hyderabad
+            </span>
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-obsidian sm:text-4xl">
+              Areas We Serve
+            </h2>
+          </div>
+          <Link
+            href="/locations"
+            className="text-xs font-bold tracking-wider text-plum uppercase hover:underline"
+          >
+            Search All Locations →
+          </Link>
+        </div>
+
+        <div className="mt-7 flex flex-wrap gap-2.5">
+          <Link
+            href="/location/hyderabad"
+            className="rounded-full bg-plum px-4 py-2 text-xs font-semibold text-white transition hover:bg-plum-light"
+          >
+            Hyderabad Hub
+          </Link>
+          {HYDERABAD_AREAS.map((area) => (
+            <Link
+              key={area.slug}
+              href={`/location/${area.slug}`}
+              className="rounded-full border border-obsidian/15 bg-white px-4 py-2 text-xs font-semibold text-obsidian transition hover:border-gold hover:bg-obsidian hover:text-gold-light"
+            >
+              {area.name}
+            </Link>
+          ))}
         </div>
       </section>
 
