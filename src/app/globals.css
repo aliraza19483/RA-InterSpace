@@ -25,6 +25,33 @@ body {
   overflow-x: hidden;
 }
 
+/* Clear keyboard focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid #c8a25a;
+  outline-offset: 2px;
+}
+
+/* Tactile button click feedback */
+button:not(:disabled):active,
+a[role="button"]:active {
+  transform: scale(0.98);
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Custom subtle architectural grid for splash & dark sections */
 .bg-arch-grid {
   background-size: 64px 64px;

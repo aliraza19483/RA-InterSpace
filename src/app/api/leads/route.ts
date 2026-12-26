@@ -34,6 +34,23 @@ function isRateLimited(ip: string): boolean {
 
 export async function POST(request: Request) {
   try {
+    // Basic CSRF / same-origin protection
+    const origin = request.headers.get("origin");
+    const host = request.headers.get("host");
+    if (origin && host) {
+      try {
+        const originHost = new URL(origin).host;
+        if (originHost !== host) {
+          return NextResponse.json(
+            { ok: false, error: "Forbidden cross-origin request." },
+            { status: 403 }
+          );
+        }
+      } catch {
+        return NextResponse.json({ ok: false, error: "Invalid origin header." }, { status: 403 });
+      }
+    }
+
     const ip =
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
       request.headers.get("x-real-ip") ||
@@ -57,17 +74,33 @@ export async function POST(request: Request) {
       });
     }
 
-    const name = body.name?.trim() || "";
-    const phone = body.phone?.trim() || "";
-    const email = body.email?.trim() || "";
-    const city = body.city?.trim() || "";
-    const propertyType = body.propertyType?.trim() || "General Inquiry";
-    const message = body.message?.trim() || "";
-    const source = body.source || "estimate-modal";
+    const name = (body.name?.trim() || "").slice(0, 120);
+    const phone = (body.phone?.trim() || "").slice(0, 20);
+    const email = (body.email?.trim() || "").slice(0, 160);
+    const city = (body.city?.trim() || "").slice(0, 120);
+    const propertyType = (body.propertyType?.trim() || "General Inquiry").slice(0, 120);
+    const message = (body.message?.trim() || "").slice(0, 1000);
+    const source = body.source === "contact-page" ? "contact-page" : "estimate-modal";
 
     if (!name || !phone || !email || !city) {
       return NextResponse.json(
         { ok: false, error: "Name, phone, email, and city are required." },
+        { status: 400 }
+      );
+    }
+
+    // Server-side format validation
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const digitsOnly = phone.replace(/\D/g, "");
+    if (!emailValid) {
+      return NextResponse.json(
+        { ok: false, error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+    if (digitsOnly.length < 10 || digitsOnly.length > 13) {
+      return NextResponse.json(
+        { ok: false, error: "Please enter a valid 10-digit phone number." },
         { status: 400 }
       );
     }
