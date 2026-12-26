@@ -310,15 +310,15 @@ export default function LandingPage() {
             viewport={{ once: true }}
           >
             <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] text-gold uppercase">
-              <Factory className="h-4 w-4" /> Own Manufacturing Powerhouse
+              <Factory className="h-4 w-4" /> In-House Craftsmanship &amp; Quality
             </span>
             <h2 className="mt-3 font-serif text-3xl font-semibold sm:text-5xl">
-              350,000+ Sq. Ft. German-Engineered Factories
+              Skilled Teams, Branded Materials &amp; Daily Supervision
             </h2>
             <p className="mt-5 text-base leading-relaxed text-alabaster/75">
-              Every RA Interspace wardrobe, kitchen cabinet, and wall panel is precision-crafted in
-              our automated factories using CNC routers, zero-joint PUR edge-banding, and
-              BWR/HDHMR certified boards—ensuring millimeter perfection before it reaches your home.
+              Every RA Interspace wardrobe, kitchen cabinet, and wall panel is executed on-site by
+              our experienced in-house carpenters, electricians, and painters using IS:710 BWP Marine
+              Ply, HDHMR, Hettich hardware, and multi-stage quality checks.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-4">
               <div className="rounded-2xl border border-gold/25 bg-white/5 p-4">
@@ -327,7 +327,7 @@ export default function LandingPage() {
               </div>
               <div className="rounded-2xl border border-gold/25 bg-white/5 p-4">
                 <Sparkles className="h-6 w-6 text-gold" />
-                <p className="mt-2 text-sm font-semibold">1,800+ Design & Craft Experts</p>
+                <p className="mt-2 text-sm font-semibold">Dedicated Site Supervisor</p>
               </div>
             </div>
           </motion.div>
@@ -372,7 +372,7 @@ export default function LandingPage() {
           {GALLERY_ITEMS.slice(0, 6).map((item) => (
             <Link
               key={item.id}
-              href={`/products/${item.category.toLowerCase()}`}
+              href="/gallery"
               className="group overflow-hidden rounded-3xl border border-obsidian/10 bg-white shadow-md transition hover:border-gold hover:shadow-xl"
             >
               <div className="h-60 overflow-hidden bg-stone-warm">
@@ -392,6 +392,16 @@ export default function LandingPage() {
               </div>
             </Link>
           ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/gallery"
+            className="inline-flex items-center gap-2 rounded-full bg-plum px-8 py-3.5 text-sm font-semibold tracking-wide text-white shadow-lg shadow-plum/20 transition hover:bg-plum-light"
+          >
+            Explore Full Gallery ({GALLERY_ITEMS.length} Projects)
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 

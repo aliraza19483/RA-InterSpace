@@ -46,8 +46,8 @@ const DROPDOWNS: Record<string, DropdownConfig> = {
   Company: {
     heading: "About RA Interspace",
     items: [
-      { label: "Company Overview", sub: "20+ Years Residential Legacy", href: "/company", icon: Building2 },
-      { label: "Factory & Craft", sub: "350,000+ Sq. Ft. Precision", href: "/#factory", icon: Factory },
+      { label: "Company Overview", sub: "10+ Years Residential Legacy", href: "/company", icon: Building2 },
+      { label: "Craft & Quality", sub: "In-House Skilled Execution", href: "/#factory", icon: Factory },
       { label: "40-Day Process", sub: "5-Step Turnkey Handover", href: "/#process", icon: Clock },
       { label: "Client Reviews", sub: "Happy Hyderabad Families", href: "/#testimonials", icon: Star },
     ],

@@ -13,8 +13,8 @@ export default function CompanyPage() {
             About RA Interspace
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-alabaster/75 sm:text-base">
-            A vertically integrated turnkey home interior brand uniting architectural design,
-            automated German-machinery manufacturing, and guaranteed 40-day execution.
+            A trusted turnkey residential interior brand in Hyderabad uniting thoughtful design,
+            in-house skilled execution, branded materials, and reliable 40-day handovers.
           </p>
         </div>
       </section>
@@ -22,10 +22,10 @@ export default function CompanyPage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: Award, stat: "20+ Years", label: "Design & Execution Legacy" },
-            { icon: Building2, stat: "30+ Centres", label: "Direct Company Showrooms" },
-            { icon: Users, stat: "1,800+", label: "Designers & Technicians" },
-            { icon: Factory, stat: "350,000+ Sq.Ft", label: "Automated Factory Floor" },
+            { icon: Award, stat: "10+ Years", label: "Design & Execution Legacy" },
+            { icon: Building2, stat: "23+ Areas", label: "Hyderabad Service Coverage" },
+            { icon: Users, stat: "In-House", label: "Skilled Carpenters & Engineers" },
+            { icon: Factory, stat: "100%", label: "Branded Materials & Hardware" },
           ].map((item) => (
             <div
               key={item.label}

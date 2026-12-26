@@ -154,13 +154,13 @@ export const HERO_SLIDES = [
     highlight: "Way of Living.",
     subtitle:
       "From 2BHK essentials to bespoke luxury villas — transparent pricing with zero hidden costs.",
-    badge: "350,000+ Sq. Ft. Factory",
+    badge: "In-House Execution Team",
     image: "/images/master-bedroom.jpg",
   },
 ];
 
 export const USP_STATS = [
-  { value: "20+ Yrs", label: "Design Legacy" },
+  { value: "10+ Yrs", label: "Design Legacy" },
   { value: "10 Yrs", label: "Product Warranty" },
   { value: "40 Days", label: "Project Handover" },
   { value: "300+", label: "Projects / Month" },
@@ -244,8 +244,8 @@ export const PROCESS_STEPS = [
   },
   {
     step: "03",
-    title: "Factory Production",
-    desc: "Precision CNC cutting, German PUR edge-banding, and multi-stage quality checks.",
+    title: "Material & Site Prep",
+    desc: "Verified BWP Marine Ply, HDHMR, Hettich hardware, and branded materials delivered straight to your site.",
   },
   {
     step: "04",
@@ -278,7 +278,7 @@ export const TESTIMONIALS = [
     name: "Dr. Sneha Kulkarni",
     location: "Jubilee Hills, Hyderabad",
     quote:
-      "Their own factory production makes a massive difference—no noisy carpentry at home and crisp German edge-banding everywhere.",
+      "Their in-house execution team makes a massive difference—clean site supervision, genuine Hettich hardware, and crisp finishing everywhere.",
     project: "Turnkey Villa Interior",
   },
 ];
@@ -381,7 +381,7 @@ export const OFFER_FAQS = [
   },
   {
     q: "How do you guarantee completion in 40 working days?",
-    a: "Once your 3D designs and material swatches are signed off, automated factory production and logistics are scheduled with milestone tracking and a dedicated project manager.",
+    a: "Once your 3D designs and material swatches are signed off, our in-house execution team schedules materials, daily supervision, and milestone tracking with a dedicated project manager.",
   },
 ];
 
