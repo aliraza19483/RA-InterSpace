@@ -369,7 +369,17 @@ export default function LandingPage() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {GALLERY_ITEMS.slice(0, 6).map((item) => (
+          {[
+            GALLERY_ITEMS[39], // Fluted Walnut Living
+            GALLERY_ITEMS[41], // Cashmere Island Kitchen
+            GALLERY_ITEMS[40], // Smoked Glass Master Suite
+            GALLERY_ITEMS[22], // Gold LED Vanity
+            GALLERY_ITEMS[32], // Backlit Pooja Mandir
+            GALLERY_ITEMS[37], // Brass Living Partition
+            GALLERY_ITEMS[1],  // White & Black Island Kitchen
+            GALLERY_ITEMS[3],  // Sage Crockery Unit
+            GALLERY_ITEMS[27], // Tinted Glass LED Wardrobe
+          ].map((item) => (
             <Link
               key={item.id}
               href="/gallery"

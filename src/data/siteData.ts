@@ -323,6 +323,15 @@ export const GALLERY_ITEMS = [
   { id: 37, title: "Brass & Mirror Living Partition", category: "Partition", city: "Kokapet, Hyderabad", image: "/images/projects/ra-brass-mirror-partition.jpg" },
   { id: 38, title: "Modern Living Brass Divider", category: "Partition", city: "Narsingi, Hyderabad", image: "/images/projects/ra-living-brass-partition.jpg" },
   { id: 39, title: "Floral Inlay Brass Partition", category: "Partition", city: "Secunderabad, Hyderabad", image: "/images/projects/ra-floral-brass-partition.jpg" },
+  { id: 40, title: "Fluted Walnut & Marble Living Room", category: "Living", city: "Jubilee Hills, Hyderabad", image: "/images/hero-living.jpg" },
+  { id: 41, title: "Smoked Glass Wardrobe Master Suite", category: "Bedroom", city: "Kokapet, Hyderabad", image: "/images/master-bedroom.jpg" },
+  { id: 42, title: "Cashmere & Quartz Island Kitchen", category: "Kitchen", city: "Neopolis, Hyderabad", image: "/images/modular-kitchen.jpg" },
+  { id: 43, title: "Sage & Cream Acrylic Wardrobe Suite", category: "Bedroom", city: "Gachibowli, Hyderabad", image: "/images/exact-acrylic-pu.jpg" },
+  { id: 44, title: "Fluted Arch Wall Panelling", category: "Living", city: "Banjara Hills, Hyderabad", image: "/images/svc-arch-wall.jpg" },
+  { id: 45, title: "Backlit Marble & Walnut Feature Wall", category: "Living", city: "Film Nagar, Hyderabad", image: "/images/svc-marble-walnut.jpg" },
+  { id: 46, title: "Geometric Slatted Walnut Accent Wall", category: "Living", city: "Kondapur, Hyderabad", image: "/images/svc-geometric-wood.jpg" },
+  { id: 47, title: "Open-Plan Living & Staircase", category: "Living", city: "Kompally, Hyderabad", image: "/images/ra-apartment-living.jpg" },
+  { id: 48, title: "Designer Cove False Ceiling", category: "Living", city: "Madhapur, Hyderabad", image: "/images/ra-false-ceiling.jpg" },
 ];
 
 export const BLOG_POSTS = [
