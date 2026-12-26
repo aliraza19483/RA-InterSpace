@@ -284,14 +284,28 @@ export const TESTIMONIALS = [
 ];
 
 export const GALLERY_ITEMS = [
-  { id: 1, title: "Open-Plan Living & Staircase", category: "Living", city: "Jubilee Hills, Hyderabad", image: "/images/ra-apartment-living.jpg" },
-  { id: 2, title: "Luxury Villa Master Suite", category: "Bedroom", city: "Kokapet, Hyderabad", image: "/images/ra-luxury-villa.jpg" },
-  { id: 3, title: "Contemporary L-Shape Kitchen", category: "Kitchen", city: "Tellapur, Hyderabad", image: "/images/ra-modern-kitchen.webp" },
-  { id: 4, title: "Fluted Study & Wardrobe Suite", category: "Bedroom", city: "Gachibowli, Hyderabad", image: "/images/ra-study-wardrobe.jpg" },
-  { id: 5, title: "Vibrant Kids Room & Study", category: "Bedroom", city: "Kompally, Hyderabad", image: "/images/ra-kids-room.webp" },
-  { id: 6, title: "Designer Cove False Ceiling", category: "Living", city: "Banjara Hills, Hyderabad", image: "/images/ra-false-ceiling.jpg" },
-  { id: 7, title: "Cashmere & Quartz Island Kitchen", category: "Kitchen", city: "Neopolis, Hyderabad", image: "/images/modular-kitchen.jpg" },
-  { id: 8, title: "Brass & Marble 6-Seater Dining", category: "Dining", city: "Narsingi, Hyderabad", image: "/images/luxury-dining.jpg" },
+  { id: 1, title: "Marble-Backlit TV Wall & Console", category: "Living", city: "Jubilee Hills, Hyderabad", image: "/images/projects/ra-tv-marble-console.jpg" },
+  { id: 2, title: "White & Black Pendant Island Kitchen", category: "Kitchen", city: "Kokapet, Hyderabad", image: "/images/projects/ra-island-kitchen-pendants.jpg" },
+  { id: 3, title: "Warm Walnut Panelled Master Suite", category: "Bedroom", city: "Gachibowli, Hyderabad", image: "/images/projects/ra-master-walnut-panel.jpg" },
+  { id: 4, title: "Sage & Glass Illuminated Crockery Unit", category: "Dining", city: "Tellapur, Hyderabad", image: "/images/projects/ra-sage-crockery-unit.jpg" },
+  { id: 5, title: "Deep Navy Matte L-Shape Kitchen", category: "Kitchen", city: "Narsingi, Hyderabad", image: "/images/projects/ra-navy-lshape-kitchen.jpg" },
+  { id: 6, title: "Walnut Arch & Circular Room Partition", category: "Living", city: "Banjara Hills, Hyderabad", image: "/images/projects/ra-walnut-arch-partition.jpg" },
+  { id: 7, title: "Full-Width White Wardrobe & Vanity", category: "Bedroom", city: "Kondapur, Hyderabad", image: "/images/projects/ra-white-wardrobe-vanity.jpg" },
+  { id: 8, title: "Glossy White & Glass U-Shape Kitchen", category: "Kitchen", city: "Neopolis, Hyderabad", image: "/images/projects/ra-ushape-gloss-kitchen.jpg" },
+  { id: 9, title: "White Marble TV Unit & Glass Tower", category: "Living", city: "Financial District, Hyderabad", image: "/images/projects/ra-marble-tv-glass-tower.jpg" },
+  { id: 10, title: "Fluted Study Desk & Wardrobe Suite", category: "Bedroom", city: "Madhapur, Hyderabad", image: "/images/projects/ra-fluted-study-wardrobe.jpg" },
+  { id: 11, title: "Warm Walnut Parallel Kitchen", category: "Kitchen", city: "Kollur, Hyderabad", image: "/images/projects/ra-walnut-parallel-kitchen.jpg" },
+  { id: 12, title: "Minimal Fluted Arch & LED Wall", category: "Living", city: "Jubilee Hills, Hyderabad", image: "/images/projects/ra-minimal-arch-panelling.jpg" },
+  { id: 13, title: "Cloud-Arch Sliding Wardrobe", category: "Bedroom", city: "Kompally, Hyderabad", image: "/images/projects/ra-arch-sliding-wardrobe.jpg" },
+  { id: 14, title: "Navy Kitchen & Cove False Ceiling", category: "Kitchen", city: "Manikonda, Hyderabad", image: "/images/projects/ra-navy-kitchen-ceiling.jpg" },
+  { id: 15, title: "Custom Bay Window Lounge Seating", category: "Living", city: "Secunderabad, Hyderabad", image: "/images/projects/ra-bay-window-seating.jpg" },
+  { id: 16, title: "Cove Ceiling & White Wardrobe Suite", category: "Bedroom", city: "Sainikpuri, Hyderabad", image: "/images/projects/ra-cove-wardrobe-suite.jpg" },
+  { id: 17, title: "Sage & Black Profile Gloss Kitchen", category: "Kitchen", city: "Miyapur, Hyderabad", image: "/images/projects/ra-sage-black-kitchen.jpg" },
+  { id: 18, title: "Contemporary Teal Headboard Bedroom", category: "Bedroom", city: "Kukatpally, Hyderabad", image: "/images/projects/ra-modern-teal-bedroom.jpg" },
+  { id: 19, title: "LED Backlit Marble Vanity Wall", category: "Living", city: "Film Nagar, Hyderabad", image: "/images/projects/ra-led-marble-vanity.jpg" },
+  { id: 20, title: "White & Black Glass Pantry Wall", category: "Dining", city: "Attapur, Hyderabad", image: "/images/projects/ra-white-black-pantry-wall.jpg" },
+  { id: 21, title: "Beige Gloss Wardrobe & Seating Nook", category: "Bedroom", city: "LB Nagar, Hyderabad", image: "/images/projects/ra-beige-gloss-wardrobe.jpg" },
+  { id: 22, title: "Brass & Marble 6-Seater Dining", category: "Dining", city: "Narsingi, Hyderabad", image: "/images/luxury-dining.jpg" },
 ];
 
 export const BLOG_POSTS = [

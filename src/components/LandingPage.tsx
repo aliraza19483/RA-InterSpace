@@ -23,6 +23,7 @@ import {
   USP_STATS,
   ROOM_CATEGORIES,
   PROCESS_STEPS,
+  GALLERY_ITEMS,
   TESTIMONIALS,
   OFFER_FAQS,
   REGIONS,
@@ -343,6 +344,52 @@ export default function LandingPage() {
               className="h-[360px] w-full object-cover"
             />
           </motion.div>
+        </div>
+      </section>
+
+      {/* 6B. RECENT REAL PROJECTS SHOWCASE */}
+      <section id="projects" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span className="text-xs font-bold tracking-[0.25em] text-plum uppercase">
+              Executed in Hyderabad
+            </span>
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-obsidian sm:text-5xl">
+              Our Recent Work
+            </h2>
+          </div>
+          <Link
+            href="/gallery"
+            className="text-xs font-bold tracking-wider text-plum uppercase hover:underline"
+          >
+            View All {GALLERY_ITEMS.length} Projects →
+          </Link>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {GALLERY_ITEMS.slice(0, 6).map((item) => (
+            <Link
+              key={item.id}
+              href={`/products/${item.category.toLowerCase()}`}
+              className="group overflow-hidden rounded-3xl border border-obsidian/10 bg-white shadow-md transition hover:border-gold hover:shadow-xl"
+            >
+              <div className="h-60 overflow-hidden bg-stone-warm">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-5">
+                <span className="text-[11px] font-bold tracking-wider text-plum uppercase">
+                  {item.category} • {item.city}
+                </span>
+                <h3 className="mt-1 font-serif text-xl font-semibold text-obsidian group-hover:text-plum">
+                  {item.title}
+                </h3>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
