@@ -16,7 +16,7 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://rainterspace.in";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://rainterspace.com";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const viewport: Viewport = {
