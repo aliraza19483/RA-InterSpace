@@ -20,7 +20,7 @@ export default function LocationPage({
   const { city } = use(params);
   const region = REGIONS.find((r) => r.slug === city);
   const [estimateOpen, setEstimateOpen] = useState(false);
-  const [selectedPkg, setSelectedPkg] = useState("RA Signature (3BHK)");
+  const [selectedPkg, setSelectedPkg] = useState("3BHK Full Home Interior");
 
   if (!region) {
     notFound();
@@ -45,7 +45,7 @@ export default function LocationPage({
           <div className="mt-8 flex flex-wrap gap-4">
             <button
               onClick={() => {
-                setSelectedPkg("RA Signature (3BHK)");
+                setSelectedPkg("3BHK Full Home Interior");
                 setEstimateOpen(true);
               }}
               className="rounded-full bg-plum px-7 py-3 text-sm font-semibold text-white transition hover:bg-plum-light cursor-pointer"

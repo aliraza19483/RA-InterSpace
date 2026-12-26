@@ -15,7 +15,7 @@ interface EstimateModalProps {
 export default function EstimateModal({
   isOpen,
   onClose,
-  defaultPackage = "RA Signature (3BHK)",
+  defaultPackage = "3BHK Full Home Interior",
 }: EstimateModalProps) {
   const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
@@ -265,7 +265,7 @@ export default function EstimateModal({
                       htmlFor="estimate-package"
                       className="mb-1 block text-xs font-semibold tracking-wide text-obsidian/80 uppercase"
                     >
-                      Property / Package Interest
+                      Property / Project Type
                     </label>
                     <select
                       id="estimate-package"
@@ -276,9 +276,9 @@ export default function EstimateModal({
                       }
                       className="w-full rounded-xl border border-obsidian/15 bg-white px-3 py-2.5 text-sm text-obsidian outline-none transition focus:border-plum"
                     >
-                      <option>RA Essential (2BHK)</option>
-                      <option>RA Signature (3BHK)</option>
-                      <option>RA Royale (3BHK / Villa)</option>
+                      <option>2BHK Full Home Interior</option>
+                      <option>3BHK Full Home Interior</option>
+                      <option>Villa / Duplex Interior</option>
                       <option>Modular Kitchen Only</option>
                     </select>
                   </div>

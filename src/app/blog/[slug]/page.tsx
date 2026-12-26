@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import SiteShell from "@/components/SiteShell";
-import { BLOG_POSTS, PACKAGES } from "@/data/siteData";
+import { BLOG_POSTS, ROOM_CATEGORIES } from "@/data/siteData";
 
 export default async function BlogDetailPage({
   params,
@@ -45,23 +45,22 @@ export default async function BlogDetailPage({
           ))}
         </div>
 
-        {/* Internal Links: Packages */}
+        {/* Internal Links: Rooms & Services */}
         <div className="mt-12 rounded-3xl border border-gold/30 bg-obsidian p-7 text-alabaster">
           <span className="text-xs font-bold tracking-[0.2em] text-gold-light uppercase">
-            Explore Turnkey Packages
+            Explore Spaces &amp; Services
           </span>
           <h2 className="mt-2 font-serif text-2xl font-semibold">
             Ready to Plan Your Home Interiors?
           </h2>
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {PACKAGES.map((pkg) => (
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {ROOM_CATEGORIES.map((room) => (
               <Link
-                key={pkg.id}
-                href={`/offers/${pkg.slug}`}
+                key={room.slug}
+                href={`/products/${room.slug}`}
                 className="rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-left transition hover:border-gold hover:bg-gold/10"
               >
-                <p className="text-xs font-bold text-gold-light">{pkg.name}</p>
-                <p className="mt-0.5 text-sm font-semibold">{pkg.offerPrice}</p>
+                <p className="text-xs font-bold text-gold-light">{room.title}</p>
               </Link>
             ))}
           </div>

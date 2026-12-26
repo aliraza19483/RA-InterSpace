@@ -66,8 +66,8 @@ export default async function ThankYouPage({
         </div>
 
         <div className="mt-10 flex flex-wrap justify-center gap-5 border-t border-obsidian/10 pt-6 text-xs font-semibold text-plum">
-          <Link href="/offers" className="inline-flex items-center gap-1 hover:underline">
-            Explore Packages <ArrowRight className="h-3.5 w-3.5" />
+          <Link href="/services" className="inline-flex items-center gap-1 hover:underline">
+            Explore Services <ArrowRight className="h-3.5 w-3.5" />
           </Link>
           <Link href="/gallery" className="inline-flex items-center gap-1 hover:underline">
             View Gallery <ArrowRight className="h-3.5 w-3.5" />

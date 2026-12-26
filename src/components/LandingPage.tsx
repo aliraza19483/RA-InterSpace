@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -22,7 +21,6 @@ import EstimateModal from "./EstimateModal";
 import {
   HERO_SLIDES,
   USP_STATS,
-  PACKAGES,
   ROOM_CATEGORIES,
   PROCESS_STEPS,
   TESTIMONIALS,
@@ -45,7 +43,7 @@ export default function LandingPage() {
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [estimateOpen, setEstimateOpen] = useState(false);
-  const [selectedPackage, setSelectedPackage] = useState("RA Signature (3BHK)");
+  const [selectedPackage, setSelectedPackage] = useState("3BHK Full Home Interior");
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -63,7 +61,7 @@ export default function LandingPage() {
 
   return (
     <div className="relative min-h-screen bg-alabaster text-obsidian">
-      <Navbar onOpenEstimate={() => openEstimateWithPackage("RA Signature (3BHK)")} />
+      <Navbar onOpenEstimate={() => openEstimateWithPackage("3BHK Full Home Interior")} />
 
       {/* 1. ANIMATED HERO CAROUSEL */}
       <section
@@ -117,17 +115,17 @@ export default function LandingPage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
-                  onClick={() => openEstimateWithPackage("RA Signature (3BHK)")}
+                  onClick={() => openEstimateWithPackage("3BHK Full Home Interior")}
                   className="group inline-flex items-center gap-2 rounded-full bg-plum px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-xl shadow-plum/30 transition hover:bg-plum-light cursor-pointer"
                 >
                   Get Free Estimate
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
                 <a
-                  href="#packages"
+                  href="#rooms"
                   className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-7 py-3.5 text-sm font-semibold tracking-wide text-white backdrop-blur-sm transition hover:border-gold hover:bg-gold/10"
                 >
-                  View Packages
+                  Explore Rooms
                 </a>
                 <span className="rounded-full border border-gold/30 bg-obsidian/70 px-4 py-2 text-xs font-medium tracking-wider text-gold-light uppercase">
                   {currentSlide.badge}
@@ -171,115 +169,6 @@ export default function LandingPage() {
               <span className="mt-1 text-[11px] font-medium tracking-wider text-alabaster/75 uppercase">
                 {stat.label}
               </span>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. PACKAGE OFFERS */}
-      <section id="packages" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <span className="text-xs font-bold tracking-[0.25em] text-plum uppercase">
-            Transparent Turnkey Pricing
-          </span>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-obsidian sm:text-5xl">
-            Curated Interior Packages
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-obsidian/65 sm:text-base">
-            Factory-finished modular interiors tailored to your floor plan with zero hidden
-            escalations.
-          </p>
-        </motion.div>
-
-        <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
-          {PACKAGES.map((pkg, idx) => (
-            <motion.div
-              key={pkg.id}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
-              custom={idx * 0.1}
-              whileHover={{ y: -6 }}
-              className={`relative flex flex-col justify-between rounded-3xl p-8 transition-shadow ${
-                pkg.featured
-                  ? "border-2 border-gold bg-obsidian text-alabaster shadow-2xl shadow-plum/20"
-                  : "border border-obsidian/10 bg-white text-obsidian shadow-lg"
-              }`}
-            >
-              {pkg.featured && (
-                <span className="absolute -top-3.5 left-8 rounded-full bg-gold px-4 py-1 text-[11px] font-bold tracking-wider text-obsidian uppercase">
-                  Most Popular Choice
-                </span>
-              )}
-
-              <div>
-                <span
-                  className={`text-xs font-semibold tracking-wider uppercase ${
-                    pkg.featured ? "text-gold-light" : "text-plum"
-                  }`}
-                >
-                  {pkg.tag}
-                </span>
-                <h3 className="mt-2 font-serif text-2xl font-semibold">{pkg.name}</h3>
-                <div className="mt-4 flex items-baseline gap-3">
-                  <span className="font-serif text-3xl font-bold text-gold">
-                    {pkg.offerPrice}
-                  </span>
-                  <span
-                    className={`text-sm line-through ${
-                      pkg.featured ? "text-white/45" : "text-obsidian/40"
-                    }`}
-                  >
-                    {pkg.originalPrice}
-                  </span>
-                </div>
-                <p
-                  className={`mt-3 text-sm ${
-                    pkg.featured ? "text-alabaster/75" : "text-obsidian/65"
-                  }`}
-                >
-                  {pkg.summary}
-                </p>
-
-                <ul className="mt-6 space-y-3 border-t border-current/10 pt-6">
-                  {pkg.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5 text-sm">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-8 flex flex-col gap-2.5">
-                <Link
-                  href={`/offers/${pkg.slug}`}
-                  className={`block w-full rounded-full py-3 text-center text-sm font-semibold tracking-wide transition ${
-                    pkg.featured
-                      ? "bg-gold text-obsidian hover:bg-gold-light"
-                      : "bg-plum text-white hover:bg-plum-light"
-                  }`}
-                >
-                  View Full Details →
-                </Link>
-                <button
-                  onClick={() => openEstimateWithPackage(pkg.modalValue)}
-                  className={`w-full rounded-full border py-2.5 text-xs font-semibold tracking-wider uppercase transition cursor-pointer ${
-                    pkg.featured
-                      ? "border-gold/40 text-gold-light hover:bg-gold/10"
-                      : "border-obsidian/15 text-obsidian/80 hover:border-plum hover:text-plum"
-                  }`}
-                >
-                  Get Free Quote
-                </button>
-              </div>
             </motion.div>
           ))}
         </div>
@@ -547,10 +436,10 @@ export default function LandingPage() {
 
         <div className="mt-6 text-center">
           <Link
-            href="/offers"
+            href="/services"
             className="text-xs font-bold tracking-wider text-plum uppercase hover:underline"
           >
-            View All Packages &amp; Terms →
+            Explore Our Services →
           </Link>
         </div>
       </section>
@@ -574,7 +463,7 @@ export default function LandingPage() {
           <Mail className="h-5 w-5" />
         </a>
         <button
-          onClick={() => openEstimateWithPackage("RA Signature (3BHK)")}
+          onClick={() => openEstimateWithPackage("3BHK Full Home Interior")}
           aria-label="Get Free Estimate"
           className="flex h-11 w-11 items-center justify-center rounded-full bg-plum text-white shadow-lg transition hover:scale-105 cursor-pointer"
         >
@@ -626,24 +515,9 @@ export default function LandingPage() {
 
           <div>
             <h4 className="text-xs font-bold tracking-[0.2em] text-gold uppercase">
-              Packages &amp; Rooms
+              Rooms &amp; Products
             </h4>
             <ul className="mt-4 space-y-2 text-sm">
-              <li>
-                <Link href="/offers/essential" className="hover:text-gold">
-                  RA Essential (2BHK – ₹ 6 Lac*)
-                </Link>
-              </li>
-              <li>
-                <Link href="/offers/signature" className="hover:text-gold">
-                  RA Signature (3BHK – ₹ 10 Lac*)
-                </Link>
-              </li>
-              <li>
-                <Link href="/offers/royale" className="hover:text-gold">
-                  RA Royale (Villa – ₹ 14 Lac*)
-                </Link>
-              </li>
               <li>
                 <Link href="/products/kitchen" className="hover:text-gold">
                   Modular Kitchens
@@ -672,11 +546,6 @@ export default function LandingPage() {
               Quick Links
             </h4>
             <ul className="mt-4 space-y-2 text-sm">
-              <li>
-                <Link href="/offers" className="hover:text-gold">
-                  Interior Packages & Offers
-                </Link>
-              </li>
               <li>
                 <Link href="/services" className="hover:text-gold">
                   Electrical, Painting &amp; Woodwork
@@ -718,7 +587,7 @@ export default function LandingPage() {
               Book a free 3D design consultation at your nearest RA Interspace showroom.
             </p>
             <button
-              onClick={() => openEstimateWithPackage("RA Signature (3BHK)")}
+              onClick={() => openEstimateWithPackage("3BHK Full Home Interior")}
               className="mt-4 rounded-full bg-gold px-6 py-2.5 text-xs font-bold tracking-wider text-obsidian uppercase transition hover:bg-gold-light cursor-pointer"
             >
               Book Free Consultation

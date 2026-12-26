@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { PACKAGES, ROOM_CATEGORIES, BLOG_POSTS, REGIONS } from "@/data/siteData";
+import { ROOM_CATEGORIES, BLOG_POSTS, REGIONS } from "@/data/siteData";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://rainterspace.com";
 
@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
-    "/offers",
     "/products",
     "/services",
     "/gallery",
@@ -21,15 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ].map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified: now,
-    changeFrequency: route === "" || route === "/offers" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/offers" ? 0.95 : 0.8,
-  }));
-
-  const packageRoutes: MetadataRoute.Sitemap = PACKAGES.map((pkg) => ({
-    url: `${SITE_URL}/offers/${pkg.slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.9,
+    changeFrequency: route === "" ? "weekly" : "monthly",
+    priority: route === "" ? 1 : 0.8,
   }));
 
   const productRoutes: MetadataRoute.Sitemap = ROOM_CATEGORIES.map((cat) => ({
@@ -55,7 +47,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
-    ...packageRoutes,
     ...productRoutes,
     ...blogRoutes,
     ...locationRoutes,

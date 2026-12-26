@@ -95,11 +95,6 @@ export default function SiteShell({ children }: SiteShellProps) {
             </h4>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
-                <Link href="/offers" className="hover:text-gold">
-                  Interior Packages & Offers
-                </Link>
-              </li>
-              <li>
                 <Link href="/services" className="hover:text-gold">
                   Electrical, Painting &amp; Woodwork
                 </Link>

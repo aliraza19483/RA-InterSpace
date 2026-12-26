@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | RA Interspace",
   },
   description:
-    "Transform your home with RA Interspace — 100% customized modular kitchens, bedrooms, living & dining interiors in Hyderabad & Telangana. Turnkey packages starting at ₹ 6.00 Lac* with 40-day handover and 10-year warranty.",
+    "Transform your home with RA Interspace — 100% customized modular kitchens, bedrooms, living & dining interiors in Hyderabad & Telangana with 40-day handover and 10-year warranty.",
   keywords: [
     "home interior designers in Hyderabad",
     "interior designers Telangana",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     siteName: "RA Interspace",
     title: "RA Interspace | Bespoke Home Interior Designers in Hyderabad",
     description:
-      "Turnkey 2BHK & 3BHK home interiors starting at ₹ 6.00 Lac*. German-engineered modular kitchens, wardrobes, Hettich hardware, 40-day handover & 10-year warranty.",
+      "Turnkey 2BHK, 3BHK & villa home interiors in Hyderabad & Telangana. German-engineered modular kitchens, wardrobes, Hettich hardware, 40-day handover & 10-year warranty.",
     images: [
       {
         url: "/images/hero-living.jpg",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "RA Interspace | Bespoke Home Interior Designers in Hyderabad",
     description:
-      "100% customized modular kitchens, bedrooms, living & dining interiors. Packages starting at ₹ 6.00 Lac* with 10-year warranty.",
+      "100% customized modular kitchens, bedrooms, living & dining interiors in Hyderabad & Telangana with 10-year warranty.",
     images: ["/images/hero-living.jpg"],
   },
   robots: {
@@ -109,33 +109,6 @@ const jsonLd = {
     { "@type": "City", name: "Hyderabad" },
     { "@type": "State", name: "Telangana" },
   ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Turnkey Home Interior Packages",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        name: "RA Essential (2BHK Smart Package)",
-        price: "600000",
-        priceCurrency: "INR",
-        url: `${SITE_URL}/offers/essential`,
-      },
-      {
-        "@type": "Offer",
-        name: "RA Signature (3BHK Package)",
-        price: "1000000",
-        priceCurrency: "INR",
-        url: `${SITE_URL}/offers/signature`,
-      },
-      {
-        "@type": "Offer",
-        name: "RA Royale (3BHK / Villa Luxury Package)",
-        price: "1400000",
-        priceCurrency: "INR",
-        url: `${SITE_URL}/offers/royale`,
-      },
-    ],
-  },
 };
 
 export default function RootLayout({

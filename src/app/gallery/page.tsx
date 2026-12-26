@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import SiteShell from "@/components/SiteShell";
-import { GALLERY_ITEMS, PACKAGES } from "@/data/siteData";
+import { GALLERY_ITEMS, ROOM_CATEGORIES } from "@/data/siteData";
 
 const FILTERS = ["All", "Kitchen", "Bedroom", "Living", "Dining"];
 
@@ -81,22 +81,22 @@ export default function GalleryPage() {
           ))}
         </div>
 
-        {/* Cross-Link Strip to Packages */}
+        {/* Cross-Link Strip to Products & Services */}
         <div className="mt-16 rounded-3xl border border-gold/30 bg-stone-warm p-8 text-center">
           <span className="text-xs font-bold tracking-[0.22em] text-plum uppercase">
-            Explore Turnkey Pricing
+            Explore More
           </span>
           <h2 className="mt-2 font-serif text-3xl font-semibold text-obsidian">
-            Love These Designs? View Our Packages
+            Love These Designs? Explore Rooms &amp; Services
           </h2>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            {PACKAGES.map((pkg) => (
+            {ROOM_CATEGORIES.map((room) => (
               <Link
-                key={pkg.id}
-                href={`/offers/${pkg.slug}`}
+                key={room.slug}
+                href={`/products/${room.slug}`}
                 className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-obsidian shadow-sm transition hover:bg-plum hover:text-white"
               >
-                {pkg.name} ({pkg.offerPrice})
+                {room.title}
               </Link>
             ))}
             <Link

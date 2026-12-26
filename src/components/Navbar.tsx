@@ -21,8 +21,6 @@ import {
   Factory,
   Clock,
   Star,
-  Sparkles,
-  HelpCircle,
 } from "lucide-react";
 import { TOP_NAV_LOCATIONS } from "@/data/siteData";
 
@@ -79,17 +77,6 @@ const DROPDOWNS: Record<string, DropdownConfig> = {
     ctaLabel: "Explore All Products",
     ctaHref: "/products",
   },
-  Offers: {
-    heading: "Turnkey Home Packages",
-    items: [
-      { label: "RA Essential (2BHK)", sub: "Smart Modular Woodwork Package", href: "/offers", icon: Sparkles },
-      { label: "RA Signature (3BHK)", sub: "Most Popular Detailed Package", href: "/offers", icon: Star },
-      { label: "RA Royale (3BHK / Villa)", sub: "Luxury Turnkey Beautification", href: "/offers", icon: Building2 },
-      { label: "Package FAQs", sub: "Warranty, Timeline & Custom Scope", href: "/offers", icon: HelpCircle },
-    ],
-    ctaLabel: "View All Offers",
-    ctaHref: "/offers",
-  },
   Locations: {
     heading: "Top Hyderabad Zones",
     items: TOP_NAV_LOCATIONS.map((loc) => ({
@@ -108,7 +95,6 @@ const NAV_LINKS = [
   { label: "Company", href: "/company" },
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
-  { label: "Offers", href: "/offers" },
   { label: "Gallery", href: "/gallery" },
   { label: "Locations", href: "/locations" },
   { label: "Blog", href: "/blog" },

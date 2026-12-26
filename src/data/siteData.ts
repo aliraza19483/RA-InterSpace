@@ -24,7 +24,7 @@ export const HYDERABAD_RESIDENTIAL_ZONES = [
     tag: "Ultra-Luxury High-Rises",
     homeTypes: "3 & 4 BHK Sky-Villas (3,000 – 7,500+ sq. ft.)",
     communities: "SAS Crown, Brigade Neopolis, Rajapushpa Casa Luxura, My Home Grava & Nishada",
-    recommendedPackage: "RA Royale (3BHK / Villa)",
+    recommendedPackage: "Villa / Duplex Interior",
     highlight: "Smart lighting, handle-less German kitchens & walk-in wardrobes",
   },
   {
@@ -32,7 +32,7 @@ export const HYDERABAD_RESIDENTIAL_ZONES = [
     tag: "Fastest-Growing Residential Belt",
     homeTypes: "Spacious 2.5 & 3 BHK Gated Apartments",
     communities: "My Home, Aparna, Honer & Rajapushpa Residential Corridors",
-    recommendedPackage: "RA Signature (3BHK)",
+    recommendedPackage: "3BHK Full Home Interior",
     highlight: "40-working-day possession-ready modular turnkey execution",
   },
   {
@@ -40,7 +40,7 @@ export const HYDERABAD_RESIDENTIAL_ZONES = [
     tag: "Bespoke Villas & Independent Homes",
     homeTypes: "Custom Villas, Duplexes & Luxury Floors",
     communities: "Jubilee Hills Enclave, Film Nagar, Road No. 12 & Banjara Hills",
-    recommendedPackage: "RA Royale (3BHK / Villa)",
+    recommendedPackage: "Villa / Duplex Interior",
     highlight: "Fluted walnut panelling, Italian stone consoles & custom ceilings",
   },
   {
@@ -48,7 +48,7 @@ export const HYDERABAD_RESIDENTIAL_ZONES = [
     tag: "Family Villas & Value Gated Homes",
     homeTypes: "2 & 3 BHK Apartments & Independent Villas",
     communities: "Kompally, Suchitra, Alwal, Yapral & Sainikpuri",
-    recommendedPackage: "RA Essential (2BHK)",
+    recommendedPackage: "2BHK Full Home Interior",
     highlight: "Custom pooja units, heavy-duty kitchens & full-height storage",
   },
 ];
@@ -133,7 +133,7 @@ export const HERO_SLIDES = [
     title: "Crafting Timeless Spaces,",
     highlight: "Engineered for Life.",
     subtitle:
-      "100% customized home interiors with German-engineered modular precision, starting at ₹ 6.00 Lac*.",
+      "100% customized home interiors with German-engineered modular precision and transparent itemized quotes.",
     badge: "40 Working Days Handover",
     image: "/images/hero-living.jpg",
   },
@@ -166,479 +166,6 @@ export const USP_STATS = [
   { value: "300+", label: "Projects / Month" },
   { value: "100%", label: "Custom Factory Made" },
   { value: "Lifelong", label: "Service Support" },
-];
-
-export interface PackageItemSpec {
-  name: string;
-  dimensions: string;
-  material: string;
-  finish: string;
-  description: string;
-  image: string;
-}
-
-export interface PackageRoomSpecItem {
-  label: string;
-  size?: string;
-  note?: string;
-}
-
-export interface PackageRoomDetail {
-  room: string;
-  tagline: string;
-  image?: string;
-  specItems?: PackageRoomSpecItem[];
-  accessoriesTitle?: string;
-  accessories?: string[];
-  items: PackageItemSpec[];
-}
-
-export interface PackageMaterialSpec {
-  label: string;
-  value: string;
-}
-
-export interface InteriorPackage {
-  id: string;
-  slug: string;
-  name: string;
-  modalValue: string;
-  tag: string;
-  originalPrice: string;
-  offerPrice: string;
-  savings: string;
-  summary: string;
-  heroImage: string;
-  areaRange: string;
-  deliveryDays: string;
-  warranty: string;
-  gstNote: string;
-  features: string[];
-  roomBreakdown: { room: string; items: string }[];
-  detailedRooms: PackageRoomDetail[];
-  materials: PackageMaterialSpec[];
-  exclusions: string[];
-  featured: boolean;
-}
-
-export const PACKAGES: InteriorPackage[] = [
-  {
-    id: "essential",
-    slug: "essential",
-    name: "RA Essential",
-    modalValue: "RA Essential (2BHK)",
-    tag: "2BHK Smart Package",
-    originalPrice: "₹ 8.85 Lac",
-    offerPrice: "₹ 6.00 Lac*",
-    savings: "Save ₹ 2.85 Lac",
-    summary: "Essential modular woodwork & finishes tailored for modern 2BHK homes.",
-    heroImage: "/images/essential-v2-dining.jpg",
-    areaRange: "Ideal for 950 – 1,350 sq. ft. 2BHK Homes",
-    deliveryDays: "40 Working Days",
-    warranty: "10 Years Warranty",
-    gstNote: "*Indicative price excluding GST. Only the items listed are included; packages can be customised as per client requirement. *T&C Apply.",
-    features: [
-      "Foyer Shoe Rack (100 × 75 cm)",
-      "Living LCD Display Unit (180 × 120 cm)",
-      "6-Seater Dining Table, 3 Chairs & Bench",
-      "2 Bedrooms: 3-Door Wardrobes, Queen Beds & Side Tables",
-      "Modular Kitchen (304 cm) + Faber Hood & Hob + 6 Hettich Accessories",
-    ],
-    roomBreakdown: [
-      { room: "Foyer", items: "Shoe rack (100 cm × 75 cm)" },
-      { room: "Living Room", items: "Premium LCD display unit (180 cm × 120 cm)" },
-      { room: "Dining Room", items: "Medley black finish dining table 6 seater (210 × 110 cm), Briano chairs (3 Nos), 3 Seater bench (1 No)" },
-      { room: "Master Bedroom", items: "Soft close 3 door hinged wardrobe with grey wooden handle, Queen bed without bottom storage (158 × 206.4 cm), Bed side table (50 × 40 × 35 cm)" },
-      { room: "Guest Bedroom", items: "Soft close 3 door hinged wardrobe with grey wooden handle, Queen bed without bottom storage (158 × 206.4 cm), Bed side table (50 × 40 × 35 cm)" },
-      { room: "Modular Kitchen", items: "Bottom cabinet (304 × 85 cm), Top cabinet (304 × 60 cm), Faber Hood & Hob, 6 Hettich accessories" },
-    ],
-    detailedRooms: [
-      {
-        room: "Foyer",
-        tagline: "Clean entryway shoe storage crafted to welcome you home.",
-        image: "/images/essential-v2-foyer.jpg",
-        specItems: [
-          { label: "Shoe rack", size: "100 cm × 75 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Living Room",
-        tagline: "Sleek wall-mounted entertainment display with tinted glass shutters.",
-        image: "/images/essential-v2-living.jpg",
-        specItems: [
-          { label: "Premium LCD display unit", size: "180 cm × 120 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Dining Room",
-        tagline: "Warm 6-seater dining ensemble pairing modern chairs with a matching bench.",
-        image: "/images/essential-v2-dining.jpg",
-        specItems: [
-          { label: "Medley black finish dining table 6 seater", size: "210 cm × 110 cm (L × W)" },
-          { label: "Briano dining chair", note: "3 Nos" },
-          { label: "3 Seater dining bench", note: "1 No" },
-        ],
-        items: [],
-      },
-      {
-        room: "Master Bedroom",
-        tagline: "Coordinated wardrobe, queen bed & open bedside table against a warm accent wall.",
-        image: "/images/essential-v2-master.jpg",
-        specItems: [
-          { label: "Soft close 3 door hinged wardrobe with grey wooden handle" },
-          { label: "Queen size bed without bottom storage", size: "158 cm × 206.4 cm" },
-          { label: "Bed side table (1 No)", size: "50 cm × 40 cm × 35 cm (W × D × H)" },
-        ],
-        items: [],
-      },
-      {
-        room: "Guest Bedroom",
-        tagline: "Matching full-size guest suite designed for comfort and ample storage.",
-        image: "/images/essential-v2-guest.jpg",
-        specItems: [
-          { label: "Soft close 3 door hinged wardrobe with grey wooden handle" },
-          { label: "Queen size bed without bottom storage", size: "158 cm × 206.4 cm" },
-          { label: "Bed side table (1 No)", size: "50 cm × 40 cm × 35 cm (W × D × H)" },
-        ],
-        items: [],
-      },
-      {
-        room: "Modular Kitchen",
-        tagline: "Straight modular kitchen equipped with Faber appliances & German Hettich fittings.",
-        image: "/images/essential-v2-kitchen.jpg",
-        specItems: [
-          { label: "Bottom cabinet", size: "304 cm × 85 cm" },
-          { label: "Top cabinet", size: "304 cm × 60 cm" },
-          { label: "Hood & hob – Faber" },
-          { label: "Hettich accessories (6 Nos*)", note: "German Made – 15 years warranty*" },
-        ],
-        accessoriesTitle: "Accessories",
-        accessories: [
-          "Cutlery tray",
-          "Plain basket",
-          "Plate rack",
-          "Bottle pull out",
-          "Waste bin – Pull out model",
-          "Detergent holder",
-        ],
-        items: [],
-      },
-    ],
-    materials: [
-      { label: "Wet Area Carcass", value: "18mm BWP Marine Plywood (IS:710)" },
-      { label: "Dry Area Carcass", value: "18mm BWR Plywood / HDHMR" },
-      { label: "Shutters & Finish", value: "1mm Branded Matte / Gloss Laminate" },
-      { label: "Edge Banding", value: "Automated PUR Hot-Melt Sealing" },
-      { label: "Hardware", value: "Hettich Accessories (German Made – 15 Yrs Warranty*)" },
-      { label: "Appliances", value: "Faber Hood & Hob Included" },
-    ],
-    exclusions: [
-      "Only the items listed above are included in this package",
-      "Packages can be customised as per client requirement (*T&C Apply)",
-      "Civil modifications, wall demolition & granite/quartz countertop",
-      "Concealed electrical wiring, switchboards & decorative light fixtures",
-      "Wall painting, texture finishes, false ceiling & GST as applicable",
-    ],
-    featured: false,
-  },
-  {
-    id: "eleganza",
-    slug: "signature",
-    name: "RA Signature",
-    modalValue: "RA Signature (3BHK)",
-    tag: "Most Popular • 3BHK",
-    originalPrice: "₹ 15.84 Lac",
-    offerPrice: "₹ 10.00 Lac*",
-    savings: "Save ₹ 5.84 Lac",
-    summary: "Detailed architectural woodwork & premium hardware for spacious 3BHK residences.",
-    heroImage: "/images/sig-master.jpg",
-    areaRange: "Ideal for 1,450 – 2,200 sq. ft. 3BHK Homes",
-    deliveryDays: "40 Working Days",
-    warranty: "10 Years Warranty",
-    gstNote: "*Indicative price excluding GST. Only the items listed are included; packages can be customised as per client requirement. *T&C Apply.",
-    features: [
-      "Foyer Shoe Rack (90 × 75 cm) + Prayer Unit (70 × 120 cm)",
-      "Living TV Unit with Black Glass Shutters (180 × 90 cm)",
-      "6-Seater Dining + Custom Living-Dining Partition (180 × 270 cm)",
-      "3 Bedrooms: Wardrobes, Beds, Study Desks & Dressing Unit",
-      "Modular Kitchen (450 cm) + Faber Hood & Hob + 6 Hettich Accessories",
-    ],
-    roomBreakdown: [
-      { room: "Foyer", items: "Shoe rack (90 cm × 75 cm)" },
-      { room: "Living Room", items: "TV unit with black glass shutters (180 × 90 cm), Prayer unit (70 × 120 cm)" },
-      { room: "Dining Room", items: "Medley 6-seater table (210 × 110 cm), 3 Briano chairs, 3-seater bench, partition (180 × 270 cm)" },
-      { room: "Master Bedroom", items: "Queen bed (158 × 203.2 cm), 2 side tables, ceiling wardrobe (150 × 270 cm), dressing unit (60 × 175 cm), writing table & books cabinet (150 × 140 cm)" },
-      { room: "Kids Room", items: "Queen bed (158 × 203.2 cm), side table, ceiling wardrobe (150 × 270 cm), writing table & books cabinet (125 × 200 cm)" },
-      { room: "Guest Bedroom", items: "Hinged wardrobe (150 × 210 cm), Queen bed (158 × 203.2 cm), side table (40 × 40 × 35 cm)" },
-      { room: "Modular Kitchen", items: "Bottom cabinet (450 × 85 cm), Top cabinet (450 × 60 cm), Faber Hood & Hob, 6 Hettich accessories" },
-    ],
-    detailedRooms: [
-      {
-        room: "Foyer",
-        tagline: "Minimalist entryway shoe storage designed to keep your foyer clutter-free.",
-        image: "/images/sig-foyer.jpg",
-        specItems: [
-          { label: "Shoe rack", size: "90 cm × 75 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Living Room – TV Unit",
-        tagline: "Contemporary floating entertainment unit with sleek black tinted glass shutters.",
-        image: "/images/sig-living-tv.jpg",
-        specItems: [
-          { label: "TV unit with black glass shutters", size: "180 cm × 90 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Living Room – Prayer Unit",
-        tagline: "Serene wall-mounted backlit pooja unit with floating walnut display ledges.",
-        image: "/images/sig-prayer-unit.jpg",
-        specItems: [
-          { label: "Prayer unit", size: "70 cm × 120 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Dining Room",
-        tagline: "Complete 6-seater dining suite paired with a custom living-dining display partition.",
-        image: "/images/essential-v2-dining.jpg",
-        specItems: [
-          { label: "Medley black finish dining table 6 seater", size: "210 cm × 110 cm (L × W)" },
-          { label: "Briano dining chair", note: "3 Nos" },
-          { label: "3 Seater dining bench", note: "1 No" },
-          { label: "Custom-made living-dining partition", size: "180 cm × 270 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Master Bedroom",
-        tagline: "Spacious master suite with floor-to-ceiling wardrobe, dressing unit, and dedicated study zone.",
-        image: "/images/sig-master.jpg",
-        specItems: [
-          { label: "Queen size bed without bottom storage", size: "158 cm × 203.2 cm" },
-          { label: "Bed side table (2 Nos)", size: "40 cm × 40 cm × 35 cm" },
-          { label: "Soft-close hinged wardrobe up to ceiling with grey wooden handle", size: "150 cm × 270 cm" },
-          { label: "Dressing unit", size: "60 cm × 175 cm" },
-          { label: "Custom-made writing table" },
-          { label: "Books cabinet with paneling and ledges", size: "150 cm × 140 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Kids Room",
-        tagline: "Thoughtfully designed bedroom balancing storage, study space, and comfortable rest.",
-        image: "/images/ra-kids-room.webp",
-        specItems: [
-          { label: "Queen size bed without bottom storage", size: "158 cm × 203.2 cm" },
-          { label: "Bed side table (1 No)", size: "40 cm × 40 cm × 35 cm (W × D × H)" },
-          { label: "Soft-close hinged wardrobe up to ceiling with grey wooden handle", size: "150 cm × 270 cm" },
-          { label: "Custom-made writing table" },
-          { label: "Books cabinet with paneling and ledges", size: "125 cm × 200 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Guest Bedroom",
-        tagline: "Welcoming guest suite finished with soft-close wardrobe, queen bed, and bedside table.",
-        image: "/images/sig-guest.jpg",
-        specItems: [
-          { label: "Soft-close hinged wardrobe with grey wooden handle", size: "150 cm × 210 cm" },
-          { label: "Queen size bed without bottom storage", size: "158 cm × 203.2 cm" },
-          { label: "Bed side table (1 No)", size: "40 cm × 40 cm × 35 cm (W × D × H)" },
-        ],
-        items: [],
-      },
-      {
-        room: "Modular Kitchen",
-        tagline: "Extra-wide 450 cm straight modular kitchen with Faber appliances & German Hettich accessories.",
-        image: "/images/essential-v2-kitchen.jpg",
-        specItems: [
-          { label: "Bottom cabinet", size: "450 cm × 85 cm" },
-          { label: "Top cabinet", size: "450 cm × 60 cm" },
-          { label: "Hood & hob – Faber" },
-          { label: "Hettich accessories (6 Nos*)", note: "German made – 15 years warranty*" },
-        ],
-        accessoriesTitle: "Accessories",
-        accessories: [
-          "Cutlery tray",
-          "Plain basket",
-          "Plate rack",
-          "Bottle pull out",
-          "Waste bin – Pull out model",
-          "Detergent holder",
-        ],
-        items: [],
-      },
-    ],
-    materials: [
-      { label: "Wet Area Carcass", value: "18mm BWP Marine Plywood (IS:710)" },
-      { label: "Dry Area Carcass", value: "18mm HDHMR / BWR Plywood" },
-      { label: "Shutters & Finish", value: "Matte / High-Gloss Laminate & Glass Shutters" },
-      { label: "Edge Banding", value: "Zero-Joint German PUR Edge Banding" },
-      { label: "Hardware", value: "Hettich Accessories (German Made – 15 Yrs Warranty*)" },
-      { label: "Appliances", value: "Faber Hood & Hob Included" },
-    ],
-    exclusions: [
-      "Only the items listed above are included in this package",
-      "Packages can be customised as per client requirement (*T&C Apply)",
-      "Civil cutting, plumbing shifts & natural granite/quartz countertop",
-      "Main electrical wiring, DB changes & decorative light fixtures",
-      "Complete home painting, false ceiling & GST as applicable",
-    ],
-    featured: true,
-  },
-  {
-    id: "luxury",
-    slug: "royale",
-    name: "RA Royale",
-    modalValue: "RA Royale (3BHK / Villa)",
-    tag: "3BHK / Villa Luxury",
-    originalPrice: "₹ 24.03 Lac",
-    offerPrice: "₹ 14.00 Lac*",
-    savings: "Save ₹ 10.03 Lac",
-    summary: "Complete luxury woodwork, wall panelling, lighting accents & turnkey beautification.",
-    heroImage: "/images/master-bedroom.jpg",
-    areaRange: "Ideal for 2,200 – 4,500+ sq. ft. 3BHK / Villas",
-    deliveryDays: "45–50 Working Days",
-    warranty: "10 Years Warranty",
-    gstNote: "*Indicative price excluding GST. Custom villa scopes quoted after site survey. Only listed items are included; packages can be customised. *T&C Apply.",
-    features: [
-      "Island / U-Shape Luxury Kitchen (480 cm) + Tall Pantry",
-      "Walk-In Tinted Glass Wardrobe & Master Suite",
-      "Fluted Walnut Panelling, False Ceiling & Cove LED",
-      "6-Seater Quartz Dining + Backlit Glass Bar Unit",
-      "Faber Hood & Hob + 6 Hettich German Accessories",
-    ],
-    roomBreakdown: [
-      { room: "Foyer", items: "Shoe rack console (100 × 75 cm) + decorative arched wall paneling" },
-      { room: "Living Room", items: "Fluted walnut TV wall & marble console (240 × 120 cm), prayer unit (90 × 135 cm), designer false ceiling with cove LED" },
-      { room: "Dining & Bar", items: "Quartz-top 6-seater dining (210 × 110 cm), 6 chairs, backlit glass bar & crockery unit (180 × 215 cm)" },
-      { room: "Master Suite", items: "King bed (188.5 × 206.4 cm), 2 side tables, walk-in tinted glass wardrobe (240 × 270 cm), vanity dresser (90 × 175 cm)" },
-      { room: "Kids / Family Suite", items: "Acrylic/PU wardrobe (180 × 270 cm), Queen bed (158 × 203.2 cm), writing table & bookshelf (150 × 180 cm)" },
-      { room: "Guest Bedroom", items: "Soft-close wardrobe (180 × 240 cm), Queen bed (158 × 203.2 cm), side table (45 × 40 × 40 cm)" },
-      { room: "Modular Kitchen", items: "Bottom (480 × 85 cm), Top (480 × 60 cm), Island (240 × 90 cm), Tall pantry (60 × 215 cm), Faber Hood & Hob, 6 Hettich accessories" },
-    ],
-    detailedRooms: [
-      {
-        room: "Foyer",
-        tagline: "Architectural entryway with fluted accent panelling and sleek concealed shoe storage.",
-        image: "/images/svc-arch-wall.jpg",
-        specItems: [
-          { label: "Designer shoe rack console", size: "100 cm × 75 cm" },
-          { label: "Arched fluted accent wall paneling", note: "Custom finish" },
-        ],
-        items: [],
-      },
-      {
-        room: "Living Room – TV Wall & Panelling",
-        tagline: "Statement fluted walnut media wall paired with a floating marble-finish console.",
-        image: "/images/hero-living.jpg",
-        specItems: [
-          { label: "Fluted walnut wall paneling & floating TV unit", size: "240 cm × 120 cm" },
-          { label: "Concealed wiring & soft-close drawers", note: "Included" },
-        ],
-        items: [],
-      },
-      {
-        room: "Living Room – False Ceiling & Lighting",
-        tagline: "Multi-layer gypsum false ceiling with warm cove LED and prayer wall highlight.",
-        image: "/images/ra-false-ceiling.jpg",
-        specItems: [
-          { label: "Designer false ceiling with warm cove LED", note: "Living & Dining" },
-          { label: "Backlit prayer unit", size: "90 cm × 135 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Dining & Bar",
-        tagline: "Elevated 6-seater dining ensemble framed by an illuminated glass crockery & bar unit.",
-        image: "/images/luxury-dining.jpg",
-        specItems: [
-          { label: "Quartz-top 6-seater dining table", size: "210 cm × 110 cm (L × W)" },
-          { label: "Upholstered dining chairs", note: "6 Nos" },
-          { label: "Backlit glass crockery & bar suite", size: "180 cm × 215 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Master Suite",
-        tagline: "Boutique hotel-inspired master suite with walk-in tinted glass wardrobe.",
-        image: "/images/master-bedroom.jpg",
-        specItems: [
-          { label: "King size bed with upholstered headboard wall", size: "188.5 cm × 206.4 cm" },
-          { label: "Bed side table (2 Nos)", size: "50 cm × 40 cm × 40 cm" },
-          { label: "Walk-in tinted glass wardrobe with sensor LED", size: "240 cm × 270 cm" },
-          { label: "Floating vanity dresser with mirror", size: "90 cm × 175 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Kids / Family Suite",
-        tagline: "Luxury full-height acrylic/PU storage paired with an integrated study & dressing niche.",
-        image: "/images/exact-acrylic-pu.jpg",
-        specItems: [
-          { label: "Floor-to-ceiling acrylic / PU wardrobe", size: "180 cm × 270 cm" },
-          { label: "Queen size bed", size: "158 cm × 203.2 cm" },
-          { label: "Integrated study desk & books cabinet", size: "150 cm × 180 cm" },
-        ],
-        items: [],
-      },
-      {
-        room: "Guest Bedroom",
-        tagline: "Refined guest suite finished with full-height soft-close wardrobe and walnut bed.",
-        image: "/images/sig-guest.jpg",
-        specItems: [
-          { label: "Soft-close hinged wardrobe with grey wooden handle", size: "180 cm × 240 cm" },
-          { label: "Queen size bed without bottom storage", size: "158 cm × 203.2 cm" },
-          { label: "Bed side table (1 No)", size: "45 cm × 40 cm × 40 cm (W × D × H)" },
-        ],
-        items: [],
-      },
-      {
-        room: "Modular Kitchen",
-        tagline: "Showstopper Island / U-Shape luxury kitchen with tall pantry & German Hettich fittings.",
-        image: "/images/modular-kitchen.jpg",
-        specItems: [
-          { label: "Bottom cabinet", size: "480 cm × 85 cm" },
-          { label: "Top cabinet", size: "480 cm × 60 cm" },
-          { label: "Island / Breakfast counter", size: "240 cm × 90 cm" },
-          { label: "Tall pantry / appliance tower", size: "60 cm × 215 cm" },
-          { label: "Hood & hob – Faber" },
-          { label: "Hettich accessories (6 Nos*)", note: "German made – 15 years warranty*" },
-        ],
-        accessoriesTitle: "Accessories",
-        accessories: [
-          "Cutlery tray",
-          "Plain basket",
-          "Plate rack",
-          "Bottle pull out",
-          "Waste bin – Pull out model",
-          "Detergent holder",
-        ],
-        items: [],
-      },
-    ],
-    materials: [
-      { label: "Wet Area Carcass", value: "18mm BWP Marine Plywood (IS:710)" },
-      { label: "Dry Area Carcass", value: "18mm High-Density HDHMR" },
-      { label: "Shutters & Finish", value: "Multi-Coat Matte/Gloss PU & Acrylic" },
-      { label: "Glass & Profiles", value: "5mm Toughened Tinted Glass + Slim Alu" },
-      { label: "Hardware", value: "Hettich / Hafele Soft-Close (15-Yr Warranty*)" },
-      { label: "Design Lead", value: "Dedicated Senior Design Architect" },
-    ],
-    exclusions: [
-      "Only the items listed above are included in this package",
-      "Packages can be customised as per client requirement (*T&C Apply)",
-      "Structural RCC changes, waterproofing & heavy civil remodeling",
-      "Built-in oven/microwave/dishwasher appliances (provision included)",
-      "GST as applicable & society/building utility fees",
-    ],
-    featured: false,
-  },
 ];
 
 export const ROOM_CATEGORIES = [
@@ -738,7 +265,7 @@ export const TESTIMONIALS = [
     location: "Prestige Lakeside, Bengaluru",
     quote:
       "RA Interspace delivered our 3BHK in exactly 39 working days. The finish on the fluted walnut panelling and kitchen is museum-grade.",
-    project: "3BHK Signature Package",
+    project: "3BHK Turnkey Interior",
   },
   {
     name: "Vikramaditya Deshmukh",
@@ -752,7 +279,7 @@ export const TESTIMONIALS = [
     location: "Jubilee Hills, Hyderabad",
     quote:
       "Their own factory production makes a massive difference—no noisy carpentry at home and crisp German edge-banding everywhere.",
-    project: "RA Royale Turnkey",
+    project: "Turnkey Villa Interior",
   },
 ];
 
@@ -779,7 +306,7 @@ export const BLOG_POSTS = [
     content: [
       "Planning home interiors in cities like Bengaluru, Mumbai, or Delhi NCR starts with understanding where your budget goes. Roughly 35–40% of a home interior budget is invested in the modular kitchen and wardrobes.",
       "Using factory-finished BWP marine plywood or HDHMR with German PUR edge-banding ensures moisture resistance and a 10+ year lifespan—far outperforming manual site carpentry.",
-      "At RA Interspace, transparent package tiers (starting at ₹ 6.00 Lac* for 2BHKs and ₹ 10.00 Lac* for 3BHKs) lock in your pricing before production begins, eliminating mid-project cost escalations.",
+      "At RA Interspace, transparent itemized quotations lock in your pricing before production begins, eliminating mid-project cost escalations.",
     ],
   },
   {

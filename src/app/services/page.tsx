@@ -201,43 +201,31 @@ export default function ServicesPage() {
         })}
       </section>
 
-      {/* Cross-Link Strip to Turnkey Packages */}
+      {/* Cross-Link Strip to Modular Products */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
         <div className="rounded-3xl border border-gold/30 bg-obsidian p-8 text-center text-alabaster sm:p-10">
           <span className="text-xs font-bold tracking-[0.22em] text-gold-light uppercase">
             Complete Home Solutions
           </span>
           <h2 className="mt-2 font-serif text-3xl font-semibold">
-            Combine With Turnkey Interior Packages
+            Explore Custom Modular Rooms &amp; Products
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-alabaster/75">
-            Save time &amp; cost by bundling electrical, painting, and civil modifications with our
-            factory-finished modular packages.
+            Combine electrical, painting, and civil modifications with our factory-finished
+            kitchens, wardrobes, living rooms, and dining units.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
-              href="/offers/essential"
-              className="rounded-full bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-gold hover:text-obsidian"
-            >
-              RA Essential (₹ 6.00 Lac*)
-            </Link>
-            <Link
-              href="/offers/signature"
+              href="/products"
               className="rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-light"
             >
-              RA Signature (₹ 10.00 Lac*)
+              Browse Modular Products →
             </Link>
             <Link
-              href="/offers/royale"
-              className="rounded-full bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-gold hover:text-obsidian"
-            >
-              RA Royale (₹ 14.00 Lac*)
-            </Link>
-            <Link
-              href="/products"
+              href="/gallery"
               className="rounded-full border border-gold/40 px-6 py-2.5 text-sm font-semibold text-gold-light transition hover:bg-gold/10"
             >
-              Browse Modular Products →
+              View Project Gallery →
             </Link>
           </div>
         </div>
