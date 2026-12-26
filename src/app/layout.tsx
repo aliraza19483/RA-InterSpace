@@ -99,10 +99,10 @@ const jsonLd = {
   priceRange: "₹₹₹",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Road No. 36, Jubilee Hills & Financial District, Gachibowli",
+    streetAddress: "Allapur Rd, near JK Point, Swaraj Nagar, Borabanda",
     addressLocality: "Hyderabad",
     addressRegion: "Telangana",
-    postalCode: "500033",
+    postalCode: "500114",
     addressCountry: "IN",
   },
   areaServed: [

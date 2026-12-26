@@ -3,7 +3,7 @@ export const REGIONS = [
     name: "Hyderabad (Telangana)",
     slug: "hyderabad",
     phone: "+91 83748 97487",
-    address: "Road No. 36, Jubilee Hills & Financial District, Gachibowli, Hyderabad 500033",
+    address: "Allapur Rd, near JK Point, Swaraj Nagar, Borabanda, Hyderabad, Telangana 500114",
     areas: "Jubilee Hills, Banjara Hills, Gachibowli, Kokapet, Kondapur, Madhapur, Secunderabad, Kompally, LB Nagar, Warangal & All Across Telangana",
   },
 ];

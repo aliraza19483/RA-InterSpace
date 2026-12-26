@@ -71,16 +71,25 @@ export default function SiteShell({ children }: SiteShellProps) {
             </h4>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
-                <Link href="/location/hyderabad" className="hover:text-gold">
-                  Jubilee Hills Experience Centre
+                <Link href="/location/borabanda" className="hover:text-gold">
+                  Borabanda Head Hub (500114)
                 </Link>
               </li>
               <li>
-                <Link href="/location/hyderabad" className="hover:text-gold">
-                  Gachibowli &amp; Kokapet Studio
+                <Link href="/locations" className="hover:text-gold">
+                  All 23 Hyderabad Service Areas
                 </Link>
               </li>
-              <li className="text-alabaster/65">Serving All Across Telangana</li>
+              <li>
+                <a
+                  href="https://racontractor.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-alabaster/70 hover:text-gold"
+                >
+                  Commercial? RA Contractor →
+                </a>
+              </li>
               <li>
                 <a href="tel:+918374897487" className="font-semibold text-gold-light hover:underline">
                   +91 83748 97487
