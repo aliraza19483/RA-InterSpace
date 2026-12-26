@@ -6,7 +6,17 @@ import { motion } from "framer-motion";
 import SiteShell from "@/components/SiteShell";
 import { GALLERY_ITEMS, ROOM_CATEGORIES } from "@/data/siteData";
 
-const FILTERS = ["All", "Kitchen", "Bedroom", "Living", "Dining"];
+const FILTERS = ["All", "Kitchen", "Bedroom", "Living", "Dining", "Partition", "Pooja", "Bathroom"];
+
+const CATEGORY_HREF: Record<string, string> = {
+  Kitchen: "/products/kitchen",
+  Bedroom: "/products/bedroom",
+  Living: "/products/living",
+  Dining: "/products/dining",
+  Partition: "/services#woodwork",
+  Pooja: "/services#woodwork",
+  Bathroom: "/services",
+};
 
 export default function GalleryPage() {
   const [filter, setFilter] = useState("All");
@@ -60,7 +70,7 @@ export default function GalleryPage() {
               transition={{ duration: 0.35 }}
               className="group overflow-hidden rounded-3xl border border-obsidian/10 bg-white shadow-md"
             >
-              <Link href={`/products/${item.category.toLowerCase()}`} className="block">
+              <Link href={CATEGORY_HREF[item.category] || "/services"} className="block">
                 <div className="h-64 overflow-hidden">
                   <img
                     src={item.image}

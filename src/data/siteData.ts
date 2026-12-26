@@ -306,6 +306,23 @@ export const GALLERY_ITEMS = [
   { id: 20, title: "White & Black Glass Pantry Wall", category: "Dining", city: "Attapur, Hyderabad", image: "/images/projects/ra-white-black-pantry-wall.jpg" },
   { id: 21, title: "Beige Gloss Wardrobe & Seating Nook", category: "Bedroom", city: "LB Nagar, Hyderabad", image: "/images/projects/ra-beige-gloss-wardrobe.jpg" },
   { id: 22, title: "Brass & Marble 6-Seater Dining", category: "Dining", city: "Narsingi, Hyderabad", image: "/images/luxury-dining.jpg" },
+  { id: 23, title: "Gold & Fluted LED Vanity Suite", category: "Bathroom", city: "Jubilee Hills, Hyderabad", image: "/images/projects/ra-luxury-vanity-gold.jpg" },
+  { id: 24, title: "Oval LED Mirror & Fluted Vanity", category: "Bathroom", city: "Banjara Hills, Hyderabad", image: "/images/projects/ra-led-oval-mirror-vanity.jpg" },
+  { id: 25, title: "Floating Grey Bathroom Vanity", category: "Bathroom", city: "Kokapet, Hyderabad", image: "/images/projects/ra-modern-grey-vanity.jpg" },
+  { id: 26, title: "Classic Arched Vanity & Mirror", category: "Bathroom", city: "Film Nagar, Hyderabad", image: "/images/projects/ra-classic-arched-vanity.jpg" },
+  { id: 27, title: "Frosted Sliding Shower Partition", category: "Bathroom", city: "Gachibowli, Hyderabad", image: "/images/projects/ra-frosted-shower-partition.jpg" },
+  { id: 28, title: "Tinted Glass LED Wardrobe", category: "Bedroom", city: "Financial District, Hyderabad", image: "/images/projects/ra-tinted-glass-wardrobe-led.jpg" },
+  { id: 29, title: "White & Glass Illuminated Display Wall", category: "Living", city: "Tellapur, Hyderabad", image: "/images/projects/ra-white-glass-display-wall.jpg" },
+  { id: 30, title: "Warm LED Backlit TV Feature Unit", category: "Living", city: "Kondapur, Hyderabad", image: "/images/projects/ra-warm-led-tv-unit.jpg" },
+  { id: 31, title: "Black Profile Crockery & Glass Unit", category: "Dining", city: "Madhapur, Hyderabad", image: "/images/projects/ra-black-profile-crockery.jpg" },
+  { id: 32, title: "Amber Glass Bar & Crockery Console", category: "Dining", city: "Manikonda, Hyderabad", image: "/images/projects/ra-amber-glass-crockery-bar.jpg" },
+  { id: 33, title: "Backlit Luxury Pooja Mandir", category: "Pooja", city: "Jubilee Hills, Hyderabad", image: "/images/projects/ra-luxury-pooja-mandir.jpg" },
+  { id: 34, title: "Etched Glass Lotus Pooja Doors", category: "Pooja", city: "Kukatpally, Hyderabad", image: "/images/projects/ra-etched-glass-pooja-door.jpg" },
+  { id: 35, title: "Gold Frame Glass Pooja Doors", category: "Pooja", city: "Kompally, Hyderabad", image: "/images/projects/ra-gold-frame-pooja-door.jpg" },
+  { id: 36, title: "Brass Oval Arch Room Partition", category: "Partition", city: "Banjara Hills, Hyderabad", image: "/images/projects/ra-brass-oval-partition.jpg" },
+  { id: 37, title: "Brass & Mirror Living Partition", category: "Partition", city: "Kokapet, Hyderabad", image: "/images/projects/ra-brass-mirror-partition.jpg" },
+  { id: 38, title: "Modern Living Brass Divider", category: "Partition", city: "Narsingi, Hyderabad", image: "/images/projects/ra-living-brass-partition.jpg" },
+  { id: 39, title: "Floral Inlay Brass Partition", category: "Partition", city: "Secunderabad, Hyderabad", image: "/images/projects/ra-floral-brass-partition.jpg" },
 ];
 
 export const BLOG_POSTS = [
