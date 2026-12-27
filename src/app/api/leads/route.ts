@@ -5,9 +5,11 @@ import path from "path";
 export interface LeadPayload {
   name: string;
   phone: string;
-  email: string;
+  email?: string;
   city: string;
   propertyType?: string;
+  budget?: string;
+  timeline?: string;
   message?: string;
   source?: "estimate-modal" | "contact-page";
   website?: string; // Honeypot anti-spam field
@@ -77,20 +79,22 @@ export async function POST(request: Request) {
     const name = (body.name?.trim() || "").slice(0, 120);
     const phone = (body.phone?.trim() || "").slice(0, 20);
     const email = (body.email?.trim() || "").slice(0, 160);
-    const city = (body.city?.trim() || "").slice(0, 120);
+    const city = (body.city?.trim() || "Hyderabad").slice(0, 120);
     const propertyType = (body.propertyType?.trim() || "General Inquiry").slice(0, 120);
+    const budget = (body.budget?.trim() || "").slice(0, 60);
+    const timeline = (body.timeline?.trim() || "").slice(0, 60);
     const message = (body.message?.trim() || "").slice(0, 1000);
     const source = body.source === "contact-page" ? "contact-page" : "estimate-modal";
 
-    if (!name || !phone || !email || !city) {
+    if (!name || !phone) {
       return NextResponse.json(
-        { ok: false, error: "Name, phone, email, and city are required." },
+        { ok: false, error: "Name and phone number are required." },
         { status: 400 }
       );
     }
 
-    // Server-side format validation
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    // Server-side format validation (email optional when not provided)
+    const emailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     const digitsOnly = phone.replace(/\D/g, "");
     if (!emailValid) {
       return NextResponse.json(
@@ -112,6 +116,8 @@ export async function POST(request: Request) {
       email,
       city,
       propertyType,
+      budget,
+      timeline,
       message,
       source,
       createdAt: new Date().toISOString(),
@@ -144,7 +150,7 @@ export async function POST(request: Request) {
     }
 
     const waText = encodeURIComponent(
-      `Hello RA Interspace! I just requested an estimate.\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nInterest: ${propertyType}${message ? `\nNotes: ${message}` : ""}`
+      `Hello RA Interspace! I just requested an estimate.\nName: ${name}\nPhone: ${phone}\nArea: ${city}\nProperty: ${propertyType}${budget ? `\nBudget: ${budget}` : ""}${timeline ? `\nTimeline: ${timeline}` : ""}${message ? `\nNotes: ${message}` : ""}`
     );
 
     return NextResponse.json({

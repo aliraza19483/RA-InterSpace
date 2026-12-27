@@ -59,3 +59,256 @@ a[role="button"]:active {
     linear-gradient(to right, rgba(200, 162, 90, 0.07) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(200, 162, 90, 0.07) 1px, transparent 1px);
 }
+
+/* RA Interspace 3-step arched enquiry form */
+.ra-wrap {
+  --bg: #1f2b27;
+  --ink: #f3efe6;
+  --muted: #a9b5ae;
+  --accent: #d8b26e;
+  --line: #45564f;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 36px 28px;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 200px 200px 16px 16px;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(12, 11, 14, 0.22);
+}
+.ra-wrap * {
+  box-sizing: border-box;
+}
+.ra-wrap h2 {
+  font: 400 2rem var(--font-playfair), Georgia, serif;
+  text-align: center;
+  margin: 48px 0 6px;
+  color: var(--ink);
+}
+.ra-wrap .ra-sub {
+  text-align: center;
+  color: var(--muted);
+  margin: 0 0 28px;
+  font-size: 0.95rem;
+}
+.ra-field {
+  position: relative;
+  margin-bottom: 22px;
+}
+.ra-field input,
+.ra-field textarea {
+  width: 100%;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+  padding: 20px 0 8px;
+  outline: 0;
+  resize: vertical;
+}
+.ra-field label {
+  position: absolute;
+  left: 0;
+  top: 18px;
+  color: var(--muted);
+  pointer-events: none;
+  transition: 0.25s;
+}
+.ra-field input:focus ~ label,
+.ra-field input:not(:placeholder-shown) ~ label,
+.ra-field textarea:focus ~ label,
+.ra-field textarea:not(:placeholder-shown) ~ label {
+  top: 0;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+.ra-field i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.35s;
+}
+.ra-field :focus ~ i {
+  transform: scaleX(1);
+}
+.ra-wrap fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 22px;
+}
+.ra-wrap legend {
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+.ra-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ra-chips input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ra-chips span {
+  display: block;
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.25s;
+  font-size: 0.9rem;
+}
+.ra-chips span:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.ra-chips input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+.ra-chips input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.ra-btn {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 40px;
+  background: var(--accent);
+  color: var(--bg);
+  font: 600 1rem var(--font-jakarta), system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.ra-btn:hover {
+  transform: translateY(-2px);
+}
+.ra-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.ra-error {
+  color: #ffb4a8;
+  min-height: 1.2em;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.875rem;
+}
+.ra-shake {
+  animation: ra-shake 0.35s;
+}
+@keyframes ra-shake {
+  25% {
+    transform: translateX(-7px);
+  }
+  75% {
+    transform: translateX(7px);
+  }
+}
+.ra-done {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 28px;
+  clip-path: circle(0 at 50% 90%);
+  visibility: hidden;
+  transition: clip-path 0.7s, visibility 0.7s;
+}
+.ra-done.show {
+  clip-path: circle(150% at 50% 90%);
+  visibility: visible;
+}
+.ra-done svg {
+  width: 90px;
+  margin: auto;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+}
+.ra-done.show svg {
+  animation: ra-draw 1s 0.4s forwards;
+}
+@keyframes ra-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ra-bar {
+  height: 4px;
+  background: var(--line);
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.ra-bar b {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.4s;
+}
+.ra-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+.ra-step {
+  animation: ra-in 0.4s;
+}
+@keyframes ra-in {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+.ra-back {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+}
+.ra-back:hover {
+  color: var(--ink);
+}
+.ra-wa {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #25d366;
+  border-radius: 40px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.ra-wa:hover {
+  background: rgba(37, 211, 102, 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ra-wrap * {
+    transition: none !important;
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Navbar from "./Navbar";
 import EstimateModal from "./EstimateModal";
+import EnquiryForm from "./EnquiryForm";
 import {
   HERO_SLIDES,
   USP_STATS,
@@ -598,6 +599,11 @@ export default function LandingPage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* 7E. 3-STEP ARCHED ENQUIRY FORM */}
+      <section id="enquiry" className="bg-stone-warm px-4 py-20 sm:px-6">
+        <EnquiryForm />
       </section>
 
       {/* FLOATING CONVERSION BAR (Non-overlapping safe placement) */}
