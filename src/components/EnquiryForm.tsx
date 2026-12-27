@@ -7,7 +7,17 @@ const PROPERTY_OPTIONS = ["2 BHK", "3 BHK", "Villa", "Other"];
 const BUDGET_OPTIONS = ["Under ₹5 lakh", "₹5–10 lakh", "₹10–20 lakh", "₹20 lakh+"];
 const TIMELINE_OPTIONS = ["Immediately", "1–3 months", "3+ months"];
 
-export default function EnquiryForm() {
+interface EnquiryFormProps {
+  title?: string;
+  subtitle?: string;
+  defaultArea?: string;
+}
+
+export default function EnquiryForm({
+  title = "Design your home",
+  subtitle = "Tell us about your home and we'll call you back.",
+  defaultArea = "",
+}: EnquiryFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);
   const [sending, setSending] = useState(false);
@@ -16,7 +26,7 @@ export default function EnquiryForm() {
   const [error, setError] = useState("");
 
   const [property, setProperty] = useState("");
-  const [area, setArea] = useState("");
+  const [area, setArea] = useState(defaultArea);
   const [budget, setBudget] = useState("");
   const [timeline, setTimeline] = useState("");
   const [message, setMessage] = useState("");
@@ -116,8 +126,8 @@ export default function EnquiryForm() {
 
   return (
     <div className="ra-wrap">
-      <h2>Design your home</h2>
-      <p className="ra-sub">Tell us about your home and we&apos;ll call you back.</p>
+      <h2>{title}</h2>
+      <p className="ra-sub">{subtitle}</p>
 
       <form ref={formRef} id="ra-form" onSubmit={handleSubmit} noValidate>
         {/* Honeypot spam trap */}
