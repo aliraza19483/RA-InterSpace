@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | RA Interspace",
   },
   description:
-    "Transform your home with RA Interspace — 100% customized modular kitchens, bedrooms, living & dining interiors in Hyderabad & Telangana with 40-day handover and 10-year warranty.",
+    "Transform your home with RA Interspace — 100% customized modular kitchens, bedrooms, living & dining interiors in Hyderabad & Telangana with 40-day handover.",
   keywords: [
     "home interior designers in Hyderabad",
     "interior designers Telangana",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     siteName: "RA Interspace",
     title: "RA Interspace | Bespoke Home Interior Designers in Hyderabad",
     description:
-      "Turnkey 2BHK, 3BHK & villa home interiors in Hyderabad & Telangana. German-engineered modular kitchens, wardrobes, Hettich hardware, 40-day handover & 10-year warranty.",
+      "Turnkey 2BHK, 3BHK & villa home interiors in Hyderabad & Telangana. Branded modular kitchens, wardrobes, Hettich hardware & 40-day handover.",
     images: [
       {
         url: "/images/hero-living.jpg",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "RA Interspace | Bespoke Home Interior Designers in Hyderabad",
     description:
-      "100% customized modular kitchens, bedrooms, living & dining interiors in Hyderabad & Telangana with 10-year warranty.",
+      "100% customized modular kitchens, bedrooms, living & dining interiors in Hyderabad & Telangana with 40-day handover.",
     images: ["/images/hero-living.jpg"],
   },
   robots: {

@@ -143,8 +143,8 @@ export const HERO_SLIDES = [
     title: "Bespoke Kitchens &",
     highlight: "Signature Living.",
     subtitle:
-      "Factory-finished woodwork with 10-year structural warranty and dedicated end-to-end project management.",
-    badge: "10 Years Warranty",
+      "Branded woodwork and modular finishes with dedicated end-to-end project management.",
+    badge: "Branded Materials",
     image: "/images/modular-kitchen.jpg",
   },
   {
@@ -161,7 +161,6 @@ export const HERO_SLIDES = [
 
 export const USP_STATS = [
   { value: "10+ Yrs", label: "Design Legacy" },
-  { value: "10 Yrs", label: "Product Warranty" },
   { value: "40 Days", label: "Project Handover" },
   { value: "300+", label: "Projects / Month" },
   { value: "100%", label: "Custom Factory Made" },
@@ -255,7 +254,7 @@ export const PROCESS_STEPS = [
   {
     step: "05",
     title: "40-Day Handover",
-    desc: "Deep-cleaned, ready-to-move-in dream home handed over on schedule with 10-year warranty.",
+    desc: "Deep-cleaned, ready-to-move-in dream home handed over on schedule with final quality inspection.",
   },
 ];
 
@@ -370,19 +369,19 @@ export const BLOG_POSTS = [
     date: "Nov 29, 2026",
     readTime: "4 min read",
     image: "/images/master-bedroom.jpg",
-    excerpt: "Discover how CNC precision, dust-free installation, and 10-year warranties transform home execution.",
+    excerpt: "Discover how CNC precision, dust-free installation, and strict quality checks transform home execution.",
     content: [
       "Traditional site carpentry often stretches 4 to 6 months, leaves apartments covered in sawdust, and relies on hand-glued edge bands that peel in humid monsoons.",
       "Automated factory production runs in parallel with your site civil work. Precision CNC machines cut every panel to 0.1mm tolerance, and PUR hot-melt adhesives create waterproof seams.",
-      "Once delivered, certified installation teams assemble your entire home in just 40 working days—backed by a formal 10-year structural warranty.",
+      "Once delivered, certified installation teams assemble your entire home in just 40 working days—backed by thorough multi-stage quality checks.",
     ],
   },
 ];
 
 export const OFFER_FAQS = [
   {
-    q: "What is included in the 10-year warranty?",
-    a: "Our 10-year warranty covers manufacturing defects, core board delamination, and structural integrity across all factory-made modular units, plus up to 15 years on Hettich hardware.",
+    q: "What materials and hardware brands do you use?",
+    a: "We use IS:710 BWP Marine Plywood for wet zones, calibrated HDHMR/BWR boards, genuine Hettich/Hafele soft-close hardware, and Finolex/Crompton electricals.",
   },
   {
     q: "Can I customize the package items to fit my exact floor plan?",

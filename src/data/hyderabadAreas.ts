@@ -110,11 +110,11 @@ export const HYDERABAD_AREAS: HyderabadArea[] = [
     communities: "Nanakramguda, My Home Nishada, Prestige High Fields, WaveRock Enclave",
     distanceFromHub: "30 mins from our Borabanda hub",
     summary:
-      "Modern, minimalist home interiors crafted for busy IT families in the Financial District & Nanakramguda—with transparent itemized BOQs, single-point project tracking, and a 10-year warranty.",
+      "Modern, minimalist home interiors crafted for busy IT families in the Financial District & Nanakramguda—with transparent itemized BOQs and single-point project tracking.",
     popularWorks: ["Anti-Fingerprint Matte Kitchens", "Full-Height Wardrobes with Lofts", "Integrated Home Office Desks", "Designer TV Walls & Crockery Units"],
     faqs: [
       { q: "Can I get an online 3D walkthrough before moving to Hyderabad?", a: "Yes! We share photorealistic 3D designs and video progress updates for NRI and relocating homeowners." },
-      { q: "Do you offer warranties on modular cabinets?", a: "All factory-made modular units come with a 10-year structural warranty plus Hettich hardware warranty." },
+      { q: "What materials do you use for modular cabinets?", a: "We use IS:710 BWP marine plywood in wet zones and high-density HDHMR with genuine Hettich/Hafele hardware." },
     ],
     galleryImages: ["/images/projects/ra-ushape-gloss-kitchen.jpg", "/images/projects/ra-modern-teal-bedroom.jpg", "/images/projects/ra-white-black-pantry-wall.jpg"],
   },
@@ -233,7 +233,7 @@ export const HYDERABAD_AREAS: HyderabadArea[] = [
     popularWorks: ["L-Shape & U-Shape Kitchens", "Sliding & Hinged Wardrobes", "False Ceiling & LED Fittings", "TV Units & Foyer Shoe Racks"],
     faqs: [
       { q: "Do you cover Madinaguda and Hafeezpet too?", a: "Yes, our team serves Miyapur, Madinaguda, Hafeezpet, and Chandanagar with no extra visit charge." },
-      { q: "What warranty covers the woodwork?", a: "A 10-year structural warranty on factory-made modular cabinets." },
+      { q: "How do you ensure quality for modular woodwork?", a: "Every cabinet is built with calibrated IS:710 BWP ply/HDHMR and inspected at each stage by our dedicated site supervisor." },
     ],
     galleryImages: ["/images/projects/ra-sage-black-kitchen.jpg", "/images/projects/ra-arch-sliding-wardrobe.jpg", "/images/projects/ra-tv-marble-console.jpg"],
   },

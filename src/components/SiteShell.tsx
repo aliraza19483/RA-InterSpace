@@ -60,8 +60,8 @@ export default function SiteShell({ children }: SiteShellProps) {
               </span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-alabaster/65">
-              100% customized turnkey home interiors with own-factory precision, 40-day handover,
-              and 10-year structural warranty.
+              100% customized turnkey home interiors with in-house skilled execution and reliable
+              40-day handover.
             </p>
           </div>
 

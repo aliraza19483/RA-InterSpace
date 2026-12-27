@@ -45,10 +45,10 @@ export default function CompanyPage() {
             Zero-Franchise Direct Accountability
           </h2>
           <p className="mt-4 text-base leading-relaxed text-obsidian/75">
-            Unlike aggregator platforms that outsource work to third-party contractors, RA
-            Interspace operates 100% company-owned showrooms, automated production facilities, and
-            in-house installation teams. From your first 3D design consultation to your 10-year
-            warranty service, every milestone is owned directly by us.
+            Unlike aggregator platforms that outsource work to random contractors, RA
+            Interspace operates with our own experienced design, electrical, painting, and woodwork
+            execution teams. From your first 3D design consultation to final handover, every
+            milestone is supervised directly by us.
           </p>
         </div>
       </section>

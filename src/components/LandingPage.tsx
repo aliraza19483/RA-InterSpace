@@ -156,7 +156,7 @@ export default function LandingPage() {
 
       {/* 2. USP / STAT STRIP */}
       <section className="relative z-20 -mt-10 mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid grid-cols-2 gap-3 rounded-2xl border border-gold/25 bg-obsidian-soft p-5 text-white shadow-2xl sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 rounded-2xl border border-gold/25 bg-obsidian-soft p-5 text-white shadow-2xl sm:grid-cols-3 lg:grid-cols-5">
           {USP_STATS.map((stat, idx) => (
             <motion.div
               key={stat.label}
@@ -324,7 +324,7 @@ export default function LandingPage() {
             <div className="mt-8 grid grid-cols-2 gap-4">
               <div className="rounded-2xl border border-gold/25 bg-white/5 p-4">
                 <ShieldCheck className="h-6 w-6 text-gold" />
-                <p className="mt-2 text-sm font-semibold">10-Year Structural Warranty</p>
+                <p className="mt-2 text-sm font-semibold">Branded Materials &amp; Quality Checks</p>
               </div>
               <div className="rounded-2xl border border-gold/25 bg-white/5 p-4">
                 <Sparkles className="h-6 w-6 text-gold" />
@@ -646,8 +646,8 @@ export default function LandingPage() {
               </span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-alabaster/65">
-              100% customized turnkey home interiors with own-factory precision, 40-day handover,
-              and 10-year structural warranty.
+              100% customized turnkey home interiors with in-house skilled execution and reliable
+              40-day handover.
             </p>
           </div>
 
