@@ -84,6 +84,10 @@ export default function LandingPage() {
             <img
               src={currentSlide.image}
               alt={currentSlide.title}
+              width={1440}
+              height={810}
+              fetchPriority={heroIndex === 0 ? "high" : "auto"}
+              decoding="sync"
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-obsidian/92 via-obsidian/65 to-obsidian/30" />
@@ -221,6 +225,10 @@ export default function LandingPage() {
                   <img
                     src={activeRoom.image}
                     alt={activeRoom.title}
+                    width={960}
+                    height={540}
+                    loading="lazy"
+                    decoding="async"
                     className="h-[340px] w-full object-cover sm:h-[440px]"
                   />
                 </motion.div>
@@ -344,6 +352,10 @@ export default function LandingPage() {
             <img
               src="/images/modular-kitchen.jpg"
               alt="RA Interspace Precision Modular Craftsmanship"
+              width={960}
+              height={540}
+              loading="lazy"
+              decoding="async"
               className="h-[360px] w-full object-cover"
             />
           </motion.div>
@@ -390,6 +402,10 @@ export default function LandingPage() {
                 <img
                   src={item.image}
                   alt={item.title}
+                  width={640}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
               </div>
@@ -545,6 +561,10 @@ export default function LandingPage() {
                   <img
                     src={post.image}
                     alt={post.title}
+                    width={640}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>

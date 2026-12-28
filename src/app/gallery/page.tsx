@@ -75,6 +75,10 @@ export default function GalleryPage() {
                   <img
                     src={item.image}
                     alt={item.title}
+                    width={640}
+                    height={420}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>
